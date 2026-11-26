@@ -1,0 +1,13 @@
+﻿Create table tblEmployee9
+(
+ Id int primary key identity(1,1),
+ Name nvarchar(50),
+ Email nvarchar(50),
+ Age int,
+ Gender nvarchar(50)
+)
+
+Insert into tblEmployee9 values('Sara Nan', 'Sara.Nani@test.com', 30, 'Female')
+Insert into tblEmployee9 values('James Histo', 'James.Histo@test.com', 33, 'Male' )
+Insert into tblEmployee9 values('Mary Jane', 'Mary.Jane@test.com', 28, 'Female' )
+Insert into tblEmployee9 values('Paul Sensit', 'Paul.Sensit@test.com', 29, 'Male' )

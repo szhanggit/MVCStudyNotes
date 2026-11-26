@@ -1,0 +1,7 @@
+https://csharp-video-tutorials.blogspot.com/2013/08/part-80-stringlength-attribute-in.html
+
+
+Points to remember:
+1. [StringLength] attribute is present in System.ComponentModel.DataAnnotations namespace.
+2. [StringLength] attribute verifies that a string is of certain length, but does not enforce that the property is REQUIRED. 
+If you want to enforce that the property is required use [Required] attribute.
