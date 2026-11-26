@@ -1,0 +1,28 @@
+ModelState.IsValid
+54
+
+
+ModelState.AddModelError("", "Sorry, your cart is empty!");
+249
+
+The MVC Framework checks the validation constraints that I applied to ShippingDetails using the data annotation
+attributes, and any validation problems violations are passed to the action method through the ModelState property.
+I will explain how
+to display such errors shortly, and I have much more to say about model binding and validation in Chapters 24 and 25.
+
+
+
+Assert.AreEqual(false, result.ViewData.ModelState.IsValid);
+
+
+ModelState.IsValidField("Date")
+666
+
+
+ModelState state = ViewData.ModelState[ViewData.ModelMetadata.PropertyName];
+668
+
+
+
+@Html.ValidationSummary(true)
+D:\Study\MVCStudyNotes\AdamFreemanMVC\25.ModelValidation\ModelValidation
