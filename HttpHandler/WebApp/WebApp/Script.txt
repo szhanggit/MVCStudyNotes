@@ -1,0 +1,2 @@
+﻿https://www.c-sharpcorner.com/UploadFile/dacca2/httphandler-and-httpmodule-in-real-scenario-getting-started/
+http://localhost:59971/file.jpg

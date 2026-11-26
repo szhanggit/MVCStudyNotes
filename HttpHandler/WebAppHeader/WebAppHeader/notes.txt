@@ -1,0 +1,10 @@
+﻿https://www.c-sharpcorner.com/UploadFile/dacca2/working-with-header-in-httphandler/
+Get				http://localhost:53738/
+Headers:
+name			Steven
+
+
+Content-Type	application/xml
+
+
+
