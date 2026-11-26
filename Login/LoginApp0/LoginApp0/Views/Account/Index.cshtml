@@ -1,0 +1,77 @@
+﻿@model LoginApp0.Models.LoginModelRequest
+@using System.Configuration;
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Ticket Xpress 即享券-商家行銷服務平台">
+        <meta name="keywords" content="Ticket Xpress 即享券-商家行銷服務平台">
+
+        <!--css-->
+        <link rel="stylesheet" href="~/Content/singin/css/style.css">
+        <script src="https://code.jquery.com/jquery-2.2.3.js"></script>
+    </head>
+<body>
+    <!--Header-->
+    <header>
+        <div class="header">
+
+        </div>
+    </header>
+    <!--Header-->
+    <!--container-->
+    <div class="container">
+        <section class="signin-container">
+            <div class="content">
+                @Html.ValidationMessage("ErrorMsg", new { @class = "text-danger" })
+                @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken();
+                    <div class="form-group has-feedback">
+                        @Html.TextBoxFor(x => x.AccountName, new { @class = "form-control", placeholder = "Account" })
+                    </div>
+                    @Html.ValidationMessageFor(x => x.AccountName, string.Empty, new { @class = "warning-text field-validation-valid-error" })
+                    <div class="form-group has-feedback">
+                        @Html.TextBoxFor(x => x.AccountPwd, new { @class = "form-control", placeholder = "Password", @type = "password" })
+                    </div>
+                    @Html.ValidationMessageFor(x => x.AccountPwd, string.Empty, new { @class = "warning-text field-validation-valid-error" })
+                    <div class="form-group" style=@(Convert.ToBoolean(ConfigurationManager.AppSettings["IfUseRememberMe"]) ? string.Empty : "display:none")>
+                        @Html.CheckBoxFor(x => x.RememberMe, new { style = "text-align: center; width : auto", @checked = true }) <label>@("RememberMe")</label>
+                    </div>
+                    <div class="content">
+                        <div class="col-xs-12 text-center">
+                            <hr class="section-heading-spacer">
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-8"></div>
+                        <div class="col-xs-4">
+                            <button type="submit" class="btn btn-primary btn-block btn-flat">SignIn</button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+    </div>
+
+    <!--footer-->
+    <footer>
+        <div class="footer">
+            <ul></ul>
+        </div>
+    </footer>
+    <!--footer-->
+    <script type="text/javascript">
+        function changeLanguage(select) {
+            var url = '@Url.Action("SelectLanguage", "Account")';
+            window.location.href = url + '?language=' + select.value
+        };
+    </script>
+</body>
+</html>

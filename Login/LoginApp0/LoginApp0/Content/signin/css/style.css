@@ -1,0 +1,332 @@
+﻿@charset "utf-8";
+/* CSS Document */
+body {
+    margin: 0px;
+    padding: 0px;
+    font-family: Montserrat,'Heiti TC','microsoft jhenghei';
+    -webkit-text-size-adjust: none;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 150%;
+    background: url(../img/signin-bg-05.jpg) right bottom #f0f0f0 no-repeat;
+    background-size: contain;
+    background-attachment: fixed;
+    min-height: 100vh;
+    position: relative;
+}
+
+img {
+    max-width: 100%;
+    width: 100%\0;
+    height: auto;
+}
+
+a {
+    font-size: inherit;
+    cursor: pointer;
+    color: inherit;
+    line-height: inherit;
+    text-decoration: none;
+    transition: all ease .5s;
+}
+
+input[type="text"], input[type="password"], textarea, button {
+    font-family: Montserrat,'Heiti TC','microsoft jhenghei';
+    -webkit-appearance: none;
+    font-size: 1rem;
+    outline: none;
+}
+
+select {
+    font-family: Montserrat,'Heiti TC','microsoft jhenghei';
+    font-size: 1rem;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+section {
+    display: block;
+    clear: both;
+}
+
+header {
+    padding: 10px 5% 10px 15%;
+}
+
+.header {
+    display: table;
+    width: 100%;
+}
+
+    .header .logo {
+        width: auto;
+        display: table-cell;
+        text-align: left;
+        vertical-align: middle;
+    }
+
+        .header .logo .pic {
+            display: inline-block;
+            width: 100px;
+            line-height: 0px;
+            font-size: 0px;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .header .logo .text {
+            display: inline-block;
+            text-align: left;
+            vertical-align: middle;
+            font-size: 1rem;
+            color: #162056;
+            padding: 0px 0px 0px 5px;
+        }
+
+    .header .Country {
+        display: table-cell;
+        text-align: right;
+        vertical-align: middle;
+    }
+
+        .header .Country .Title {
+            color: #FFFFFF;
+            font-size: .85rem;
+            letter-spacing: -0.03em;
+            display: inline-block;
+            vertical-align: middle;
+            font-weight: 400;
+        }
+
+        .header .Country .Content {
+            color: #162056;
+            font-size: 1rem;
+            letter-spacing: -0.03em;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+            .header .Country .Content .ChooseLanguage {
+                border: none;
+                background: rgba(255,255,255,.85);
+                border-radius: 100px;
+                padding: 5px 5px 5px 20px;
+                color: #162056;
+                font-size: .85rem;
+                line-height: 100%;
+            }
+
+.container {
+    margin: 0px 15%;
+    padding: 0px;
+    display: table;
+    min-height: calc( 100vh - 107px - 73px );
+}
+
+    .container .signin-container {
+        display: table-cell;
+        text-align: left;
+        vertical-align: middle;
+        padding: 0px;
+    }
+
+        .container .signin-container .title {
+            color: #000000;
+            font-size: 1.25rem;
+        }
+
+            .container .signin-container .title:before {
+                content: "";
+                display: inline-block;
+                vertical-align: middle;
+                margin: 0px 5px 0px 0px;
+                background: #162056;
+                width: 20px;
+                height: 5px;
+                border-radius: 10px;
+            }
+
+        .container .signin-container .content {
+            margin: 20px 0px 0px 0px;
+        }
+
+            .container .signin-container .content form input {
+                border-radius: 500px;
+                border: 2px solid #b2b2b2;
+                background-color: transparent;
+                padding: 5px 10px;
+                color: #808080;
+                font-size: .875rem;
+                margin: 5px 0px;
+            }
+
+            .container .signin-container .content form .warning-text {
+                color: #d52b1e;
+                font-size: .7rem;
+                line-height: 150%;
+                margin: 5px 10px;
+            }
+
+                .container .signin-container .content form .warning-text.field-validation-valid {
+                    display: none;
+                }
+
+                .container .signin-container .content form .warning-text.field-validation-valid-error {
+                    display: block;
+                }
+
+            .container .signin-container .content .btn {
+                cursor: pointer;
+                background-color: #162056;
+                font-size: .875rem;
+                color: #FFFFFF;
+                letter-spacing: 0px;
+                text-align: center;
+                padding: 10px 0px;
+                border-radius: 500px;
+                width: 100%;
+                border: none;
+                margin: 5px 0px 0px 0px;
+            }
+
+            .container .signin-container .content form input::placeholder {
+                color: #d9d9d9;
+            }
+
+            .container .signin-container .content form .fa-icon {
+                font-family: 'FontAwesome';
+            }
+
+footer {
+    position: absolute;
+    width: 70%;
+    padding: 10px 15%;
+    bottom: 0px;
+    left: 0px;
+}
+
+    footer .footer {
+        text-align: left;
+        vertical-align: top;
+    }
+
+        footer .footer ul {
+            margin: 0px;
+            padding: 0px;
+            display: table;
+            width: 100%;
+        }
+
+            footer .footer ul li {
+                display: table-cell;
+                text-align: left;
+                vertical-align: middle;
+                font-size: .875rem;
+                color: #000000;
+                line-height: 120%;
+                letter-spacing: .25px;
+            }
+
+                footer .footer ul li.icon {
+                    width: 40px;
+                    padding: 0px 10px 0px 0px;
+                }
+
+                footer .footer ul li ch {
+                    display: block;
+                }
+
+                footer .footer ul li en {
+                    font-size: .7rem;
+                }
+
+
+@media screen and ( max-width:1100px ) {
+    body {
+        background-size: cover;
+    }
+}
+
+
+@media screen and ( max-width:800px ) {
+    body {
+        background-image: url(../img/signin-bg-m-05.jpg);
+        background-position: right center;
+        background-size: cover;
+    }
+
+    .header .Country .Title {
+        color: #162056;
+    }
+}
+
+
+@media screen and ( max-width:600px ) {
+    body {
+        background-image: url(../img/signin-bg-m-05.jpg);
+        background-position: right bottom;
+        background-size: cover;
+    }
+
+    header {
+        padding: 10px;
+    }
+
+    .header .logo {
+        margin: 0px 0px 0px 0px;
+        display: block;
+        text-align: center;
+    }
+
+    .header .Country {
+        margin: 15px 0px 0px 0px;
+        display: block;
+        text-align: center;
+    }
+
+        .header .Country .Title {
+            display: none;
+        }
+
+    .container {
+        margin: 0px 10px;
+        width: calc( 100% - 20px );
+        min-height: calc( 100vh - 107px - 130px );
+    }
+
+        .container .signin-container {
+            vertical-align: top;
+            padding: 40px 10px 0px 10px;
+        }
+
+            .container .signin-container .content form input {
+                width: calc( 100% - 24px );
+                background-color: #F0F0F0;
+            }
+
+    footer {
+        padding: 10px;
+        width: calc( 100% - 20px );
+    }
+
+        footer .footer ul {
+            display: block;
+            text-align: left;
+        }
+
+            footer .footer ul li.icon {
+                display: inline-block;
+                width: 40px;
+                border-radius: 500px;
+                padding: 0px;
+                margin: 0px 10px 20px 0px;
+                background-color: #F0F0F0;
+                line-height: 0px;
+            }
+
+            footer .footer ul li en {
+                text-shadow: 2px 2px 2px #f0f0f0,-2px -2px 2px #f0f0f0,0px 0px 2px #f0f0f0,0px 0px 2px #f0f0f0,0px 0px 2px #f0f0f0;
+            }
+}

@@ -1,0 +1,50 @@
+Install-Package -version 3.0.3 bootstrap
+Open Web Interface for .NET (OWIN).
+
+>>Creating the ASP.NET Identity Database<<
+Install-Package Microsoft.AspNet.Identity.EntityFramework –Version 2.0.0
+Install-Package Microsoft.AspNet.Identity.OWIN -Version 2.0.0
+Install-Package Microsoft.Owin.Host.SystemWeb -Version 2.1.0
+
+
+
+<connectionStrings>
+<add name="IdentityDb" providerName="System.Data.SqlClient"
+connectionString="Data Source=(localdb)\v11.0;Initial
+Catalog=IdentityDb;Integrated Security=True;Connect
+Timeout=15;Encrypt=False;TrustServerCertificate=False;
+MultipleActiveResultSets=True"/>
+</connectionStrings>
+
+<add key="owin:AppStartup" value="MVCWebLogin.App_Start.IdentityConfig" />
+namespace MVCWebLogin.App_Start
+
+
+Tip Notice that I have set the MultipleActiveResultSets property to true in the connection string. This allows the
+results from multiple queries to be read simultaneously, which I rely on in Chapter 14 when I show you how to authorize
+access to action methods based on role membership.
+
+
+
+When you start the application and navigate to the /Admin/Index URL, it will take a few moments before the
+contents rendered from the view are displayed. This is because the Entity Framework has connected to the
+database and determined that there is no schema defined. The Code First feature uses the classes I defined
+earlier in the chapter (and some which are contained in the Identity assemblies) to create the schema so that it is
+ready to be queried and to store data.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

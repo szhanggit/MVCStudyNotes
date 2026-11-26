@@ -1,0 +1,5 @@
+Enable-Migrations –EnableAutomaticMigrations
+Add-Migration CityProperty
+Update-Database –TargetMigration CityProperty
+Add-Migration CountryProperty
+Update-Database –TargetMigration CountryProperty
