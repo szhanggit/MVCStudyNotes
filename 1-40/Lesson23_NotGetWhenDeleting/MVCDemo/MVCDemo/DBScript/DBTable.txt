@@ -1,0 +1,75 @@
+﻿Create table tblEmployee5
+(
+ Id int Primary Key Identity(1,1),
+ Name nvarchar(50),
+ Gender nvarchar(10),
+ City nvarchar(50),
+ DateOfBirth DateTime
+)
+
+Insert into tblEmployee5 values('Mark','Male','London','01/05/1979')
+Insert into tblEmployee5 values('John','Male','Chennai','03/07/1981')
+Insert into tblEmployee5 values('Mary','Female','New York','02/04/1978')
+Insert into tblEmployee5 values('Mike','Male','Sydeny','02/03/1974')
+Insert into tblEmployee5 values('Scott','Male','London','04/06/1972')
+go
+
+Create procedure spGetAllEmployees
+as
+Begin
+ Select Id, Name, Gender, City, DateOfBirth
+ from tblEmployee5
+End
+go
+
+
+
+Create procedure spAddEmployee  
+@Name nvarchar(50),  
+@Gender nvarchar (10),  
+@City nvarchar (50),  
+@DateOfBirth DateTime  
+as  
+Begin  
+ Insert into tblEmployee5 (Name, Gender, City, DateOfBirth)  
+ Values (@Name, @Gender, @City, @DateOfBirth)  
+End
+go
+
+
+Alter procedure spAddEmployee    
+@Name nvarchar(50) = null,    
+@Gender nvarchar(10) = null,     
+@City nvarchar (50) = null,     
+@DateOfBirth DateTime  = null  
+as    
+Begin    
+ Insert into tblEmployee5 ([Name], Gender, City, DateOfBirth)    
+ Values (@Name, @Gender, @City, @DateOfBirth)    
+End
+
+Create procedure spSaveEmployee_Update      
+@Id int,
+@Name nvarchar(50),      
+@Gender nvarchar (10),      
+@City nvarchar (50),      
+@DateOfBirth DateTime 
+as      
+Begin      
+ Update tblEmployee5 Set
+ Name = @Name,
+ Gender = @Gender,
+ City = @City,
+ DateOfBirth = @DateOfBirth
+ Where Id = @Id 
+End
+
+
+
+Create procedure spDeleteEmployee
+@Id int
+as
+Begin
+ Delete from tblEmployee5 
+ where Id = @Id
+End
