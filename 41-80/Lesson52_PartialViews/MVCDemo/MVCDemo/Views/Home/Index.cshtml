@@ -1,0 +1,27 @@
+﻿@model IEnumerable<MVCDemo.Models.Employee>
+@foreach (var item in Model)
+{
+    <table style="font-family:Arial; border:1px solid black; width: 300px">
+        <tr>
+            <td>
+                <img src="@Url.Content(item.Photo)" alt="@item.AlternateText" />
+            </td>
+            <td>
+                <table>
+                    <tr>
+                        <td><b>Age:</b></td>
+                        <td>@item.Age</td>
+                    </tr>
+                    <tr>
+                        <td><b>Gender:</b></td>
+                        <td>@item.Gender</td>
+                    </tr>
+                    <tr>
+                        <td><b>Salary:</b></td>
+                        <td>@item.Salary</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+}

@@ -1,0 +1,11 @@
+https://csharp-video-tutorials.blogspot.com/2013/07/part-52-partial-views-in-mvc.html
+
+
+Now, make the following changes to Index.cshtml view. Notice that the view is much simplified now. 
+To render the partial view, we are using Partial() html helper method. 
+There are several overloaded versions of this method. We are using a version that expects 2 parameters, i.e the name of the partial view and the model object.
+@model IEnumerable<MVCDemo.Models.Employee>
+@foreach (var item in Model)
+{
+    @Html.Partial("_Employee", item)
+} 
