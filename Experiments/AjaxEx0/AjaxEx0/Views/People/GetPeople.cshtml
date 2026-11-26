@@ -1,0 +1,20 @@
+﻿@using AjaxEx0.Models
+
+<h2>Get People</h2>
+
+<table>
+    <thead><tr><th>First</th><th>Last</th><th>Role</th></tr></thead>
+    <tbody id="tableBody"></tbody>
+</table>
+
+@using (Ajax.BeginForm("GetPeopleData", "People", new AjaxOptions
+{
+    UpdateTargetId = "tableBody",
+    HttpMethod = "POST"
+}))
+{
+    <div>
+        @Html.DropDownList("selectedRole", new SelectList(new[] { "All" }.Concat(Enum.GetNames(typeof(Role)))))
+        <button type="submit">Submit</button>
+    </div>
+}

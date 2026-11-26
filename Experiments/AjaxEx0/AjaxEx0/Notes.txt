@@ -1,0 +1,5 @@
+﻿Install-Package jQuery –version 1.10.2
+Install-Package Microsoft.jQuery.Unobtrusive.Ajax –version 3.0.0
+
+People/GetPeople
+Transation/Redeem

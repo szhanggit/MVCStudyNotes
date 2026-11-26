@@ -1,0 +1,102 @@
+﻿@using AjaxEx0.Enums;
+@using AjaxEx0.Models;
+@model AjaxEx0.Models.RedeemViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<section class="content">
+    @using (Ajax.BeginForm("RedeemAjaxGetProductType", "Transation", new AjaxOptions
+    {
+        UpdateTargetId = "HtmlUpdateTable",
+        HttpMethod = "POST",
+        OnSuccess = "OnSuccess",
+        OnFailure = "OnFailure"
+    }))
+    {
+        <div class="box-body">
+            <div class="form-group">
+                <label>RedeemShop</label>
+                @Html.DropDownListFor(x => x.ShopCode, new List<SelectListItem> { new SelectListItem { Text = "sdf", Value = "adfasdf"} },
+                    new { @class = "form-control select2", @style = "width: 100%;", @autofocus = "autofocus", required = "required", oninvalid = "setCustomValidity('TP_020');", onchange = "setCustomValidity('')" })
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-push-2">
+                    @Html.TextBox("VoucherID", null, new { @class = "form-control", placeholder = "EnterNo", required = "required", oninvalid = "setCustomValidity('TP_000');", oninput = "setCustomValidity('')" })
+                </div>
+            </div>
+        </div>
+        <div class="box-footer">
+            <button type="submit" class="btn btn-info pull-right" data-loading-text="Loading">Redeem</button>
+        </div>
+    }
+
+    <div id="HtmlUpdateTable"></div>
+
+</section>
+
+
+
+@section scripts{
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            $('[type=submit]').on('click', function () {
+                var validate = true;
+                $('input:required').each(function () {
+                    if ($(this).val().trim() === '') {
+                        validate = false;
+                    }
+                });
+                $('input[pattern]').each(function () {
+                    if (!this.checkValidity()) {
+                        validate = false;
+                    }
+                });
+                $('select:required').each(function () {
+                    if ($(this).val().trim() === '') {
+                        validate = false;
+                    }
+                });
+                if (validate) {
+                    $(this).button('loading');
+                }
+            });
+        });
+
+        $("#HtmlUpdateTable").on("click", "button", function () {
+            var validate = true;
+            $('input:required').each(function () {
+                if ($(this).val().trim() === '') {
+                    validate = false;
+                }
+            });
+            $('input[pattern]').each(function () {
+                if (!this.checkValidity()) {
+                    validate = false;
+                }
+            });
+            $('select:required').each(function () {
+                if ($(this).val().trim() === '') {
+                    validate = false;
+                }
+            });
+            if (validate) {
+                $(this).button('loading');
+            }
+        });
+
+        function OnSuccess() {
+            $('[type=submit]').button('reset');
+            $('#CustomizeModal').modal('show');
+            console.log("......................");
+        }
+
+        function OnFailure() {
+            window.location.href = '/Account/Login/';
+        }
+    </script>
+}
+
+

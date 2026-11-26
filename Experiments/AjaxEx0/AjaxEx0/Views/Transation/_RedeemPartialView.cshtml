@@ -1,0 +1,112 @@
+﻿@using AjaxEx0.Enums;
+@using AjaxEx0.Models;
+@model AjaxEx0.Models.TransQueryViewModel
+
+@using (Html.BeginForm("Redeem", "Transation", FormMethod.Post))
+{
+    if (Model.IsSuccess)
+    {
+        @Html.Hidden("ShopCode", Model.AccountInformation != null ? Model.AccountInformation.SelectedShopCode : string.Empty)
+        @Html.Hidden("VoucherID", @Model.VoucherNo)
+        @Html.Hidden("ProductType", @Model.AccountInformation.ProductType)
+        <div class="modal fade" id="CustomizeModal" tabindex="-1" role="dialog">
+            <div class="modal-dialog" role="document">
+                @if (Model.AccountInformation.Status == 2)
+                {
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title" id="exampleModalLabel">TranConfirm</h4>
+                        </div>
+                        <div class="modal-body">
+                            <form>
+                                <div class="form-group">
+
+                                    <p>VoucherNumber : @Model.VoucherNo</p>
+                                    <p>ProductName : @Model.AccountInformation.ProductName</p>
+                                    <p>ShopName : @Model.AccountInformation.SelectedShopName</p>
+
+                                    @if (Model.AccountInformation.ProductType == 1
+                                        && Model.AccountInformation.BalanceInitial == 1)
+                                    {
+                                        @Html.Hidden("TranAmount", 1)
+                                    }
+                                    else if (Model.AccountInformation.ProductType == 2)
+                                    {
+                                        <p>Balance : @(Model.AccountInformation.BalanceAvailable)</p>
+                                        <p>
+                                            EnterAmount : @Html.TextBox("TranAmount", "",
+        new
+        {
+            @class = "form-control",
+            required = "required",
+            pattern = "^(([1-9][0-9]{0,7}|0)[.][0-9]{1,2})|([1-9][0-9]*)$",
+            oninvalid = "setCustomValidity('" + "Only accept two decimal places" + "');",
+            oninput = "setCustomValidity('')"
+        })
+                                        </p>
+                                    }
+                                    else
+                                    {
+                                        <p>Balance : @Model.AccountInformation.BalanceAvailable</p>
+                                        <p>
+                                            EnterAmount : @Html.TextBox("TranAmount", "", new
+            {
+                @class = "form-control",
+                required = "required",
+                type = "number",
+                min = "1",
+                max = Model.AccountInformation.BalanceAvailable
+            })
+                                        </p>
+                                    }
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-info pull-right" data-loading-text="Loading">Confirm</button>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title">RedeemFail</h4>
+                        </div>
+                        <div class="modal-body">
+                            <p>VoucherNumber : @Model.VoucherNo</p>
+                            <p>VoucherStatus : @{ @Model.AccountInformation.StatusName}</p>
+                            <p>ProductName : @Model.AccountInformation.ProductName</p>
+                            @if (Model.AccountInformation.Status == 32)
+                            {
+                                <p>LastRedeemedShop : @Model.AccountInformation.LastTranShopName</p>                                
+                            }
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="modal fade" id="CustomizeModal" tabindex="-1" role="dialog">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">--RedeemFail--</h4>
+                    </div>
+                    <div class="modal-body">
+                        <p class="text-danger"> @Model.ResponseMessage</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default pull-left" data-dismiss="modal">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}
