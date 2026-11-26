@@ -1,0 +1,3 @@
+https://csharp-video-tutorials.blogspot.com/2013/06/part-35-setting-item-selected-when.html
+
+ViewBag.Departments = new SelectList(db.Departments, "Id", "Name", "1");
