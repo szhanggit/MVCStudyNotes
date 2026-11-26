@@ -1,0 +1,15 @@
+﻿@model DDLEx.Models.RedeemReportViewModel
+@using DDLEx.Extension
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+
+
+
+@Html.DropDownListFor(x => x.ShopCode, 
+    DDLHelper.GetSelectListItemList(Model.ShopList, string.Empty, true),
+    new { @class = "form-control select2", @style = "width: 100%;", @autofocus = "autofocus", required = "required", oninvalid = "setCustomValidity('" + "Please select a value from dropdown list" + "');", onchange = "setCustomValidity('')" })
