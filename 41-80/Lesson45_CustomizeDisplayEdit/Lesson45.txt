@@ -1,0 +1,38 @@
+https://csharp-video-tutorials.blogspot.com/2013/06/part-45-customize-display-and-edit.html
+
+The following is the convention used by MVC to find the customized templates
+1. The customized display templates must be in a sub-folder that is named - DisplayTemplates. 
+	Editor templates must be in a sub-folder that is named - EditorTemplates.
+2. These sub-folders can live in "Shared" folder, or a specific views folder. 
+	If these folders are present in the Shared folder, then the templates are available for all the views. 
+	If they are in a specific views folder, then, they are available only for that set of views.
+3. The name of the template must match the name of the type. 
+	For example, as we are customizing DateTime template, the name of the template in this case has to be DateTime.ascx or DateTime.cshtml.
+
+Adding a Custom DateTime Editor template
+Step 1: If "Shared" folder does not already exists in your project, right click on the project in solution explorer and add it.
+
+Step 2: Right click on the "Shared" folder, and "EditorTemplates" folder.
+
+Step 3: Right click on "EditorTemplates" folder and add a view with name = DateTime
+
+Step 4: Copy and paste the following code in DateTime.cshtml partial view
+Note: Please refer to the following MSDN articel for all the DateTime format strings
+http://msdn.microsoft.com/en-us/library/8kb3ddd4.aspx
+
+Note: Please refer to the following jQuery link for DateTime format strings
+http://jqueryui.com/resources/demos/datepicker/date-formats.html
+https://code.jquery.com/jquery-1.12.4.js
+https://code.jquery.com/ui/1.12.1/jquery-ui.js
+https://jqueryui.com/resources/demos/style.css
+https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css
+
+
+
+
+The following jQuery scripts and css files are required for jQuery DateTime picker control. 
+However, these files may change depending on the version of jQuery you are working with.
+Scripts/jquery-1.7.1.min.js
+Scripts/jquery-ui-1.8.20.min.js
+Content/Site.css
+Content/themes/base/jquery.ui.all.css
