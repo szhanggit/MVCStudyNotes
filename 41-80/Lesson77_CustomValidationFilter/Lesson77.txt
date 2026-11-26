@@ -1,0 +1,34 @@
+https://csharp-video-tutorials.blogspot.com/2013/08/part-77-custom-action-filters-in-aspnet.html
+
+Actions are public methods in a controller. 
+Action filters are attributes, that can be applied either on a controller or on a controller action method, 
+which allow us to add pre and post processing logic to the action methods.
+
+So, in simple terms an action filter allow us to execute some custom code, either, 
+just before an action method is executed or immediately after an action method completes execution. 
+We have discussed some of the built-in action filters in the previous sessions of this video series.
+Part 70 - Authorize attribute
+Part 72 - HandleError attribute 
+Part 73 - OutputCache attribute
+Part 75 - RequireHttps attribute
+Part 76 - ValidateInput attribute
+
+
+
+Now let's discuss, creating a custom action filter. 
+The custom action filter that we are going to build, should log the following information to a text file. 
+1. The name of the controller
+2. The name of the action method
+3. Execution time
+4. If there is an exception, log the exception message and the time of the exception.
+
+The output of the text file should be as shown below.
+custom action filters in mvc
+
+There are 4 types of filters in asp.net mvc.
+1. Authorization filters - Implements IAuthorizationFilter. 
+Examples include AuthorizeAttribute and RequireHttpsAttribute. 
+These filters run before any other filter.
+2. Action filters - Implement IActionFilter
+3. Result filters - Implement IResultFilter. Examples include OutputCacheAttribute. 
+4. Exception filters - Implement IExceptionFilter. Examples include HandleErrorAttribute.
