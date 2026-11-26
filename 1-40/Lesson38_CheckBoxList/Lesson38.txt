@@ -1,0 +1,4 @@
+https://csharp-video-tutorials.blogspot.com/2013/06/part-38-checkboxlist-in-aspnet-mvc.html
+
+Let's add ADO.NET data model, to retrieve data from database
+1. Right click on the "Models" folder > Add  > Add New Item
