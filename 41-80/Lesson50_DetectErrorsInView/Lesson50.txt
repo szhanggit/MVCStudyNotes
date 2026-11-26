@@ -1,0 +1,12 @@
+https://csharp-video-tutorials.blogspot.com/2013/07/part-50-detect-errors-in-views-at.html
+
+You will only come to know, about the error when the page crashes at run-time. If you want to enable compile time error checking for views in MVC
+1. Open MVC project file using a notepad. Project files have the extension of .csproj or .vbproj
+
+2. Search for MvcBuildViews under PropertyGroup. MvcBuildViews is false by default. Turn this to true as shown below.
+<MvcBuildViews>true</MvcBuildViews>
+3. Save the changes.
+
+If you now build the project, you should get compile time error.
+
+Please Note: Pre-compiling views is different from compile-time error checking. We will discuss pre-compiling views in a later video session.
