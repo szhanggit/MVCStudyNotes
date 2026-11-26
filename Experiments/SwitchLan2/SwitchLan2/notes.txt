@@ -1,0 +1,19 @@
+﻿https://www.jb51.net/article/82882.htm
+http://localhost:61912/en-US/Home/Index
+http://localhost:61912/zh-CN/Home/Index
+http://localhost:61912/de-DE/Home/Index
+
+http://www.lingoes.net/en/translator/langcode.htm
+
+
+It is for Core
+https://www.jb51.net/article/115133.htm
+
+
+Important!
+Go to the property of a resource file.
+Have to set 'Build Action'
+
+
+Lan can be detected in Application_BeginRequest.
+https://docs.microsoft.com/en-us/dotnet/api/system.web.httprequest.userlanguages?view=netframework-4.8

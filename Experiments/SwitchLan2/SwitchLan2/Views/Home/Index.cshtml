@@ -1,0 +1,21 @@
+﻿@using SwitchLan2.Infrastructure;
+@{
+    ViewBag.Title = Resources.Global.Home_Index_Title;
+}
+
+<div class="jumbotron">
+    <h1>ASP.NET</h1>
+    <p class="lead">ASP.NET is a free web framework for building great Web sites and Web applications using HTML, CSS and JavaScript.</p>
+    <p><a href="https://asp.net" class="btn btn-primary btn-lg">Learn more &raquo;</a></p>
+    <h2>@ViewBag.Message</h2>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <p>
+            @Resources.Global.Home_Index_Desc
+            <span style="color:red">@("Title".ToLocalString())</span>
+            <a href="http://asp.net/mvc" title="@Resources.Global.Home_Index_DescLink">http://asp.net/mvc</a>。
+        </p>
+    </div>
+</div>
