@@ -1,0 +1,21 @@
+https://csharp-video-tutorials.blogspot.com/2013/06/part-41-using-datatype-and.html
+
+localhost/MVCDemo/Home/Details/1
+
+
+DisplayColumn attribute is useful, when a class has a property of complex type, 
+and you want to pick one property of this complex object for display purpose. 
+Let's understand this with an example.
+
+
+
+
+Notice that, this class has CompanyDirector property which returns an Employee object. Employee is a complex type. Employee object has got several properties. 
+If you want FullName to be used for display purpose, then make the following changes.
+
+Decorate "Employee" partial class in "Models" folder, with DisplayColumn attribute.
+[MetadataType(typeof(EmployeeMetaData))]
+[DisplayColumn("FullName")]
+public partial class Employee
+{
+}
