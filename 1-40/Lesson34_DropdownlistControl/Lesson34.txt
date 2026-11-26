@@ -1,0 +1,6 @@
+https://csharp-video-tutorials.blogspot.com/2013/06/part-34-generating-dropdownlist-control.html
+
+ViewBag.Departments = new SelectList(db.Departments, "Id", "Name");
+@Html.DropDownList("Departments", "Select Department")
+
+The key word 'Departments' must match. 
