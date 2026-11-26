@@ -1,0 +1,6 @@
+https://csharp-video-tutorials.blogspot.com/2013/07/part-63-implement-paging-in-aspnet-mvc.html
+
+Step 1: Install PagedList.Mvc using NuGet package manager. PagedList.Mvc is dependent on PagedList. 
+Installing PagedList.Mvc will automatically install PagedList package as well.
+
+http://localhost/MVCDemo/?searchBy=Gender&search=Female
