@@ -1,0 +1,46 @@
+https://csharp-video-tutorials.blogspot.com/2013/07/part-55-what-is-cross-site-scripting.html
+
+
+Cross-site scripting attack also called as XSS attack, is a security vulnerability found in Web applications. 
+XSS allows hackers to inject client-side script into Web pages, and later, if that web page is viewed by others, the stored script gets executed. 
+The consequences of XSS may range from a petty nuisance like displaying an alert() box to a significant security risk, like stealing session cookies.
+
+To allow this HTML to be submitted. We need to disable input validation. When we click the "Create" button on "Create" view, the "Create()" controller action method that is decorated with [HttpPost] attribute in the "HomeController". To disable input validation, decorate Create() action method with "ValidateInput" attribute as shown below.
+[HttpPost]
+[ValidateInput(false)]
+public ActionResult Create(Comment comment)
+{
+    if (ModelState.IsValid)
+    {
+        db.Comments.AddObject(comment);
+        db.SaveChanges();
+        return RedirectToAction("Index");
+    }
+
+    return View(comment);
+}
+
+
+
+
+CHANGE
+@Html.DisplayFor(modelItem => item.Comments)
+To
+@Html.Raw(item.Comments)
+
+
+The following 2 changes that we have done has opened the doors for XSS.
+1. By allowing HTML to be submitted on Create.cshtml view
+2. By disabling HTML encoding on Index.cshtml
+
+
+
+
+So, in short, by allowing HTML to be submitted and disabling HTML encoding we are opening doors for XSS attack.
+
+
+
+
+
+
+
