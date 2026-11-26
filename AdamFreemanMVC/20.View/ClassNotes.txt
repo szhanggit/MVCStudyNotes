@@ -1,0 +1,2 @@
+Adding Dynamic Content to a Razor View	 (P542)
+@Html.Partial()

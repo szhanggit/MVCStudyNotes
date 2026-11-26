@@ -1,0 +1,2 @@
+If there is no c# code, then use @Html.Partial("MyStronglyTypedPartial", new [] {"Apple", "Orange", "Pear"})
+If there is many c# code, then use @Html.Action("Time")

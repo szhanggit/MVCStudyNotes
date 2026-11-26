@@ -1,0 +1,7 @@
+@Html.Partial("MyPartial")
+
+@RenderSection("Body0", false)
+
+@Html.Partial("MyStronglyTypedPartial", new [] {"Apple", "Orange", "Pear"})	Not like child action. It does not have controller.
+
+P550
