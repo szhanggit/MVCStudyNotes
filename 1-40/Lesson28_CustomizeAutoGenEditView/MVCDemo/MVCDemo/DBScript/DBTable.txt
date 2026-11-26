@@ -1,0 +1,34 @@
+﻿Create table tblDepartment
+(
+ Id int primary key identity,
+ Name nvarchar(50)
+)
+
+Insert into tblDepartment values('IT')
+Insert into tblDepartment values('HR')
+Insert into tblDepartment values('Payroll')
+
+
+
+Create table tblEmployee4
+(
+ EmployeeId int Primary Key Identity(1,1),
+ Name nvarchar(50),
+ Gender nvarchar(10),
+ City nvarchar(50),
+ DepartmentId int
+)
+
+Alter table tblEmployee4
+add foreign key (DepartmentId)
+references tblDepartment(Id)
+
+Insert into tblEmployee4 values('Mark','Male','London',1)
+Insert into tblEmployee4 values('John','Male','Chennai',3)
+Insert into tblEmployee4 values('Mary','Female','New York',3)
+Insert into tblEmployee4 values('Mike','Male','Sydeny',2)
+Insert into tblEmployee4 values('Scott','Male','London',1)
+Insert into tblEmployee4 values('Pam','Female','Falls Church',2)
+Insert into tblEmployee4 values('Todd','Male','Sydney',1)
+Insert into tblEmployee4 values('Ben','Male','New Delhi',2)
+Insert into tblEmployee4 values('Sara','Female','London',1)
