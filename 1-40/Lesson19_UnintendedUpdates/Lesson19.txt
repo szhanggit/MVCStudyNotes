@@ -1,0 +1,17 @@
+https://csharp-video-tutorials.blogspot.com/2013/05/part-19-unintended-updates-in-mvc.html
+
+Let's make "Name" non-editable. To achieve this
+CHANGE THE FOLLOWING CODE IN EDIT.CSHTML
+@Html.EditorFor(model => model.Name)
+
+TO
+@Html.DisplayFor(model => model.Name)
+@Html.HiddenFor(model => model.Name)
+
+
+Interception Operation:
+After click the save edit button, two http transactions will be generated.
+One is 302 request, the other is 200 response.
+
+On Fiddler, click 'Composer' => 'Parse' => drag in 302 request from web sessions window.
+Click execute.
