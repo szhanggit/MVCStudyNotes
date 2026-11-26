@@ -1,0 +1,8 @@
+https://csharp-video-tutorials.blogspot.com/2013/05/part-13-formcollection-in-mvc.html
+
+http://localhost/MVCDemo/Department
+http://localhost/MVCDemo/Employee/Index
+
+
+FormCollection class will automatically receive the posted form values in the controller action method, 
+in key/value pairs. Keys & values can be accessed using key names or index.
