@@ -1,0 +1,22 @@
+﻿@using RenderActionEx.Models;
+@model IEnumerable<RenderActionEx.Models.MenuViewModel>
+
+@{
+    foreach (MenuViewModel model in Model)
+    {
+        <li class="treeview">
+            <a href="#">
+                <i class="@(model.MenuIcon)"></i> <span>@(model.CatalogName)</span>
+                <span class="pull-right-container">
+                    <i class="fa fa-angle-left pull-right"></i>
+                </span>
+            </a>
+            <ul class="treeview-menu">
+                @foreach (MenuItem item in model.Item)
+                {
+                    <li>@Html.ActionLink(item.DisplayName, item.ActionName, item.ControllerName)</li>
+                }
+            </ul>
+        </li>
+    }
+}

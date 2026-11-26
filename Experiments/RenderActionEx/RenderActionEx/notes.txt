@@ -1,0 +1,3 @@
+﻿@RenderBody()
+@RenderSection("scripts", required: false)	No controller
+@{ Html.RenderAction("Menu", "Home"); }		Does have controller
