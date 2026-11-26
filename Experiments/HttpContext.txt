@@ -1,0 +1,29 @@
+System.Web.HttpContext.Current.Request.Browser.IsMobileDevice;
+System.Web.HttpContext.Current.User.Identity.IsAuthenticated;
+System.Web.HttpContext.Current.User.Identity.GetClaimByName("Lang");
+HttpContext.Request.IsAjaxRequest()
+httpContext.Response;
+
+
+        public void ProcessRequest(HttpContext context)
+        {
+            context.Response.ContentType = "text/plain";
+            context.Response.AddHeader("custom", "This is custom header, please ignore it");
+            context.Response.Write("Please Check header");
+        }
+
+
+            //if (context.Request.RequestType.ToString() == "GET" || context.Request.HttpMethod.ToString() == "GET")
+            //{
+            //    context.Response.ContentType = "text/plain";
+            //    context.Response.Write("Please do not use GET request");
+            //}
+
+            if (context.Request.RawUrl.Contains("xyz"))
+            {
+                if (context.Request.QueryString.Count < 1)
+                {
+                    context.Response.ContentType = "text/plain";
+                    context.Response.Write("Please provide at least one value through URL");
+                }
+            }
