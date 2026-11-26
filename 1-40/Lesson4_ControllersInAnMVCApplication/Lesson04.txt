@@ -1,0 +1,32 @@
+https://csharp-video-tutorials.blogspot.com/2013/04/controllers-in-mvc-application-part-4.html
+http://localhost/MVCDemo/Home/Index/10
+
+
+http://localhost/MVCDemo/Home/Index/10?name=Pragim
+        public string Index(string id)
+        {
+            return "The value of Id = " + id + " and Name = " + Request.QueryString["name"];
+        }
+
+        public string Index(string id, string name)
+        {
+            return "The value of Id = " + id + " and Name = " + name;
+        }
+
+http://localhost/MVCDemo/Home/Index/10/Pragim
+            routes.MapRoute(
+                name: "route01",
+                url: "{controller}/{action}/{id}/{name}",
+                defaults: new { controller = "Home", action = "Index", id = UrlParameter.Optional, name = UrlParameter.Optional }
+            );
+
+Check Tracing:
+https://csharp-video-tutorials.blogspot.com/2012/12/tracing-in-aspnet-part-79.html
+
+Tracing Practice:
+http://localhost/MVCDemo/trace.axd
+  <system.web>
+    <trace enabled="true" pageOutput="false"/>
+    <compilation debug="true" targetFramework="4.5"/>
+    <httpRuntime targetFramework="4.5"/>
+  </system.web>
