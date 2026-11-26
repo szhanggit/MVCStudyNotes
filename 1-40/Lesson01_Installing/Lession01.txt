@@ -1,0 +1,14 @@
+https://www.youtube.com/watch?v=-pzwRwYlXMw&list=PL6n9fhu94yhVm6S8I2xd6nYz2ZORd7X2v&index=1
+ASP.NET interview questions
+www.venkataspinterview.blogspot.com
+
+C# Interview Questions
+www.venkatcsharpinterview.blogspot.com
+
+SQL Server Interview Questions
+www.venkatsqlinterview.blogspot.com
+
+
+Control Panel => Programs & Features
+Look for:
+Microsoft ASP.NET MVC x
