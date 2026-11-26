@@ -1,0 +1,24 @@
+https://csharp-video-tutorials.blogspot.com/2013/05/part-8-data-access-in-mvc-using-entity.html
+
+EmployeeContext class derives from DbContext class, and is responsible for establishing a connection to the database. So the next step, is to include connection string in web.config file.
+
+Step 3: Add a connection string, to the web.config file, in the root directory.
+<connectionStrings>
+  <add name="EmployeeContext" 
+        connectionString="server=.; database=Sample; integrated security=SSPI"
+        providerName="System.Data.SqlClient"/>
+</connectionStrings>
+
+http://localhost/MVCDemo/Employee/details/1
+http://localhost/MVCDemo/Employee/details/2
+
+
+UserName:	mvc
+pwd:		mvc62044902
+
+
+
+https://stackoverflow.com/questions/7698286/login-failed-for-user-iis-apppool-asp-net-v4-0
+Use LocalSystem
+
+
