@@ -1,0 +1,19 @@
+https://csharp-video-tutorials.blogspot.com/2013/07/part-49-html-encoding-in-aspnet-mvc.html
+
+What is HTML encoding?
+HTML encoding is the process of replacing ASCII characters with their 'HTML Entity' equivalents. For example replacing
+
+Why would you html encode?
+To avoid cross site scripting attacks, all output is automatically html encoded in mvc. We will discuss cross-site scripting attack in a later video session.
+
+There are 2 ways to disable html encoding
+1. @Html.Raw("YourHTMLString")
+2. Strings of type IHtmlString are not encoded
+
+@Html.Raw() method can also be used to avoid automatic html encoding. Notice that, the string that is returned by Image() method is passed as the input for Raw() method, which renders the image as expected.
+@Html.Raw(Html.Image(@Model.Photo, @Model.AlternateText))
+
+To avoid automatic html encoding, you can use
+1. <%= %>
+2. Html.Raw()
+3. Strings of type IHtmlString are not encoded
