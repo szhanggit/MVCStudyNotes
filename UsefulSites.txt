@@ -1,0 +1,14 @@
+http://www.oreilly.com/catalog/9780596101626
+http://csharp-video-tutorials.blogspot.com
+
+
+https://www.c-sharpcorner.com/UploadFile/ff2f08/channel-factory-in-wcf/
+https://csharp.hotexamples.com/examples/-/ChannelFactory/-/php-channelfactory-class-examples.html
+https://www.codeproject.com/Tips/558163/Difference-between-Proxy-and-Channel-Factory-in-WC
+Use Edenred method to rebuild product example.
+
+https://www.aspdotnet-suresh.com/2011/05/what-is-use-of-globalasax-file-in.html
+Notes for Global file
+
+
+https://www.bbsmax.com/A/Ae5R2r6Y5Q/   (with many examples)

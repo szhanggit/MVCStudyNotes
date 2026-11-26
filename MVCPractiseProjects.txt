@@ -1,0 +1,14 @@
+mvc practice projects
+
+https://www.danylkoweb.com/Blog/where-can-i-find-samples-of-full-aspnet-mvc-projects-HL
+https://forums.asp.net/t/1975491.aspx?Need+simple+projects+to+learn+mvc
+https://www.codemag.com/Article/1405071/10-Good-Practices-for-ASP.NET-MVC-Apps
+https://dzone.com/articles/clinic-project-using-aspnet-mvc5
+https://www.c-sharpcorner.com/forums/aspnte-mvc-sample-project
+
+
+
+
+
+
+

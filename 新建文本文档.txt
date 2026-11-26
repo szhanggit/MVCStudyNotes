@@ -1,0 +1,18 @@
+https://www.c-sharpcorner.com/UploadFile/cd3310/using-mvc-Asp-Net-tools-create-simple-login-form/
+https://www.youtube.com/watch?v=aWePkE2ReGw&t=50s
+https://www.youtube.com/watch?v=vN9NRqv7xmY&t=14s
+https://www.youtube.com/watch?v=phyV-OQNeRM&t=14s
+https://www.youtube.com/watch?v=2lAdQ_QwNww&t=31s
+https://www.youtube.com/watch?v=zQRgB6nasUc
+https://www.youtube.com/watch?v=_LdiqQ13NBo
+
+
+https://www.c-sharpcorner.com/article/radiobutton-in-asp-net-mvc/
+
+@using (Html.BeginForm())  
+{  
+    @Html.AntiForgeryToken()  
+
+
+https://stackoverflow.com/questions/1970655/asp-net-mvc-and-login-authentication/15207733
+https://qawithexperts.com/article/asp-net/how-to-create-login-registration-page-in-mvc-with-database-a/170
