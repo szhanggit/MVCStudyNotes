@@ -1,0 +1,595 @@
+﻿@charset "utf-8";
+/* CSS Document */
+
+.ReseemedShop.Hide {
+    display: none;
+}
+
+.CameraFixed {
+    position: fixed;
+    left: 0px;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    background: rgba(0,0,0,.85);
+    z-index: 9999;
+    display: table;
+    width: 100%;
+    height: 100vh;
+    transform: scale(0);
+    transition: all ease .5s;
+    word-wrap: break-word;
+}
+
+    .CameraFixed.Show {
+        transform: scale(1);
+    }
+
+    .CameraFixed a {
+        word-break: break-all;
+    }
+
+.ErrorMsg {
+    color: #D52B1E;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 100%;
+    margin: 0px;
+}
+
+    .ErrorMsg.Show {
+        display: block;
+    }
+
+    .ErrorMsg.Hide {
+        display: none;
+    }
+
+#btn_open[disabled]:hover {
+    background: #808080;
+    border: 1px solid #808080;
+}
+
+.CameraFixed .CameraContent {
+    display: table-cell;
+    text-align: center;
+    vertical-align: middle;
+}
+
+    .CameraFixed .CameraContent .Title {
+        font-size: 24px;
+        color: #FFFFFF;
+        text-align: center;
+        line-height: 150%;
+        font-weight: 600;
+    }
+
+    .CameraFixed .CameraContent .Content {
+        text-align: center;
+        word-break: break-all;
+    }
+
+        .CameraFixed .CameraContent .Content video {
+            object-fit: cover;
+            width: 250px;
+            height: 250px;
+            display: inline-block;
+            margin: 20px auto;
+            transform: scaleX(1) !important;
+        }
+
+    .CameraFixed .CameraContent .BtnContent {
+        margin: 20px 0px 0px 0px;
+    }
+
+        .CameraFixed .CameraContent .BtnContent button {
+            display: block;
+            font-size: 20px;
+            font-weight: 400;
+            color: #FFFFFF;
+            border-radius: 100px;
+            border: none;
+            line-height: 100%;
+            width: 200px;
+            padding: 15px 0px;
+            margin: 10px auto;
+        }
+
+        .CameraFixed .CameraContent .BtnContent #btn_close {
+            background: #808080;
+            color: #000000;
+        }
+
+        #btn_switch {
+            background: #808080;
+            color: #000000;
+        }
+
+        #sel_switch {
+            display: block;
+            font-size: 20px;
+            font-weight: 400;
+            color: #162056;
+            border-radius: 100px;
+            border: none;
+            line-height: 100%;
+            width: 200px;
+            padding: 15px 0px;
+            margin: 10px auto;
+            text-align: center;
+            text-align-last: center;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background: #808080;
+            color: #000000;
+            background-image: none;
+        }
+
+        #btn_switch:focus, #sel_switch:focus {
+            outline: none;
+        }
+
+.ScanDetail {
+    position: fixed;
+    left: 0px;
+    top: 0px;
+    right: 0px;
+    bottom: 0px;
+    background: rgba(0,0,0,.85);
+    z-index: 9999;
+    display: table;
+    width: 100%;
+    height: 100vh;
+    transform: scale(0);
+    transition: all ease .5s;
+    word-wrap: break-word;
+    letter-spacing: -0.03em;
+}
+
+    .ScanDetail.Show {
+        transform: scale(1);
+    }
+
+    .ScanDetail .DetailContainer {
+        display: table-cell;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    .ScanDetail .DetailContent {
+        display: inline-block;
+        padding: 20px;
+        border-radius: 15px;
+        border: 3px solid #d9d9d9;
+        background: #f5f5f5;
+        background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 60%, #d9d9d9 90%);
+        width: calc(100% - 40px);
+        max-width: 450px;
+    }
+
+        .ScanDetail .DetailContent .Title {
+            color: #162056;
+            font-weight: 600;
+            font-size: 2rem;
+            line-height: 120%;
+        }
+
+        .ScanDetail .DetailContent .Content {
+            text-align: left;
+            vertical-align: top;
+            margin: 20px 0px 0px 0px;
+            max-height: calc(100vh - 200px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+            .ScanDetail .DetailContent .Content ul {
+                margin: 0px;
+                padding: 0px;
+            }
+
+                .ScanDetail .DetailContent .Content ul li {
+                    display: block;
+                    margin: 5px 0px;
+                    padding: 0px;
+                    font-size: 1.25rem;
+                }
+
+                    .ScanDetail .DetailContent .Content ul li .ListTitle {
+                        font-weight: 500;
+                        display: inline-block;
+                        vertical-align: top;
+                        color: #474747;
+                        margin: 0px;
+                    }
+
+                    .ScanDetail .DetailContent .Content ul li .ListContent {
+                        font-weight: 400;
+                        display: inline-block;
+                        vertical-align: top;
+                        color: #808080;
+                    }
+
+                        .ScanDetail .DetailContent .Content ul li .ListContent.voucherBalance {
+                            color: #D52B1E;
+                            font-weight: 600;
+                        }
+
+                        .ScanDetail .DetailContent .Content ul li .ListContent.enterTransactionAmount {
+                            display: block;
+                            width: 100%;
+                        }
+
+                            .ScanDetail .DetailContent .Content ul li .ListContent.enterTransactionAmount .InputText {
+                                width: 100%;
+                                padding: 5px 0px;
+                                border-radius: 5px;
+                                border: 1px solid #d9d9d9;
+                                text-align: center;
+                                font-size: 2rem;
+                                line-height: 100%;
+                                font-weight: 800;
+                                color: #0085ca;
+                            }
+
+                                .ScanDetail .DetailContent .Content ul li .ListContent.enterTransactionAmount .InputText::placeholder {
+                                    font-size: 1.25rem;
+                                    padding: 0px;
+                                    font-weight: 400;
+                                    color: #d0d0d0;
+                                    letter-spacing: -0.03em;
+                                }
+
+        .ScanDetail .DetailContent .BtnContent {
+            margin: 20px 0px 0px 0px;
+        }
+
+            .ScanDetail .DetailContent .BtnContent button {
+                display: block;
+                padding: 5px 0px;
+                margin: 5px 0px;
+                width: 100%;
+            }
+
+            .ScanDetail .DetailContent .BtnContent .ConfirmBtn {
+                border-radius: 500px;
+                border: 1px solid #D53B1E;
+                background: #D52B1E;
+                color: #FFFFFF;
+                text-align: center;
+                transition: all ease .5s;
+            }
+
+                .ScanDetail .DetailContent .BtnContent .ConfirmBtn:hover,
+                .ScanDetail .DetailContent .BtnContent .ConfirmBtn:focus {
+                    background: #0085ca;
+                    border: 1px solid #0085ca;
+                }
+
+            .ScanDetail .DetailContent .BtnContent .CancelBtn {
+                border-radius: 500px;
+                border: 1px solid #808080;
+                background: #808080;
+                color: #FFFFFF;
+                text-align: center;
+            }
+
+.ScanResult {
+    padding: 20px 10px;
+    letter-spacing: -0.03em;
+    display: none;
+}
+
+    .ScanResult.Show {
+        display: block;
+    }
+
+    .ScanResult.Success .Success,
+    .ScanResult.Fail .Fail {
+        display: block;
+    }
+
+    .ScanResult.Success .Fail,
+    .ScanResult.Fail .Success {
+        display: none;
+    }
+
+    .ScanResult .Icon {
+        text-align: center;
+        font-size: 0px;
+        line-height: 0px;
+    }
+
+@keyframes SuccessIconAnimate {
+
+    0% {
+        transform: rotate(0deg)
+    }
+
+    25% {
+        transform: rotate(-10deg)
+    }
+
+    50% {
+        transform: rotate(0deg)
+    }
+
+    75% {
+        transform: rotate(10deg)
+    }
+
+    100% {
+        transform: rotate(0deg)
+    }
+}
+
+.ScanResult .Icon img {
+    width: 60px;
+    height: auto;
+    display: inline-block;
+    animation: SuccessIconAnimate 1s linear 0.01s infinite;
+}
+
+.ScanResult .Title {
+    padding: 20px 0px;
+    text-align: center;
+    color: #80c2e4;
+    font-size: 2.5rem;
+    line-height: 100%;
+    font-weight: 600;
+}
+
+.ScanResult .Fail .Title {
+    color: #808080;
+}
+
+.ScanResult .HighlightInfo ul {
+    display: table;
+    margin: 0px auto;
+    padding: 0px;
+}
+
+    .ScanResult .HighlightInfo ul li {
+        display: block;
+        margin: 5px 0px;
+        padding: 0px;
+        text-align: center;
+    }
+
+.ScanResult .RedemptionTime {
+    font-size: 1rem;
+    color: #808080;
+    font-weight: 600;
+}
+
+.ScanResult .ProductName {
+    font-size: 2rem;
+    line-height: 120%;
+    font-weight: 600;
+    color: #162056;
+}
+
+.ScanResult .Fail .ProductName {
+    color: #474747;
+}
+
+.ScanResult .TransactionAmount {
+    font-size: 3.5rem;
+    line-height: 120%;
+    font-weight: 800;
+    color: #0085ca;
+    text-shadow: 1px 1px 1px rgba(0,0,0,0.35);
+}
+
+.ScanResult .currency-en {
+    display: inline-block;
+    content: "$";
+    font-size: 1.5rem;
+    line-height: 200%;
+    margin: 0px 3px 0px 0px;
+    vertical-align: bottom;
+}
+
+    /*.ScanResult .TransactionAmount:before {
+        display: inline-block;
+        content: "$";
+        font-size: 1.5rem;
+        line-height: 200%;
+        margin: 0px 3px 0px 0px;
+        vertical-align: bottom;
+    }*/
+
+    /*.ScanResult .TransactionAmount:after {
+        display: block;
+        content: "(Transaction amount)";
+        color: #808080;
+        font-size: 1rem;
+        line-height: 100%;
+        padding: 0px 0px 0px 0px;
+        font-weight: 400;
+        text-shadow: none;
+    }*/
+
+.ScanResult .DetailInfo:before {
+    content: "";
+    display: block;
+    margin: 20px 0px 15px 0px;
+    border-top: 1px solid #eeeeee;
+}
+
+.ScanForReverse .ScanResult .DetailInfo:before {
+    margin-top: 0px;
+}
+
+.ScanResult .DetailInfo ul {
+    display: table;
+    margin: 0px auto;
+    padding: 0px;
+}
+
+    .ScanResult .DetailInfo ul li {
+        display: block;
+        margin: 5px 0px;
+        padding: 0px;
+        text-align: left;
+        font-size: 1.25rem;
+        line-height: 100%;
+    }
+
+.ScanResult .DetailInfo .ListTitle,
+.ScanResult .DetailInfo .ListContent {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0px;
+}
+
+.ScanResult .DetailInfo .ListTitle {
+    color: #666666;
+    font-weight: 400;
+}
+
+.ScanResult .DetailInfo .ListContent {
+    color: #474747;
+    font-weight: 500;
+}
+
+.ScanForReverse .ScanDetail .DetailContainer {
+    padding: 20px 0px;
+    position: relative;
+}
+
+.ScanForReverse .ScanDetail .DetailWrap {
+    position: absolute;
+    left: 0px;
+    top: 20px;
+    right: 0px;
+    bottom: 20px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.ScanForReverse .ScanDetail .Content {
+    max-height: none;
+}
+
+.ScanDetail .DetailContent .Content .RedeemedList {
+    margin: 20px 0px 0px 0px;
+}
+
+    .ScanDetail .DetailContent .Content .RedeemedList ul li {
+        display: table;
+        width: 100%;
+        border-radius: 5px;
+        border: 2px solid rgba(0,0,0,.15);
+    }
+
+        .ScanDetail .DetailContent .Content .RedeemedList ul li:hover {
+            background: rgba(161,214,202,.5);
+        }
+
+        .ScanDetail .DetailContent .Content .RedeemedList ul li > * {
+            display: table-cell;
+            padding: 10px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+    .ScanDetail .DetailContent .Content .RedeemedList .SelectBtn {
+        width: 15px;
+        height: 15px;
+    }
+
+    .ScanDetail .DetailContent .Content .RedeemedList ul li .InfoContent {
+        text-align: left;
+    }
+
+    .ScanDetail .DetailContent .Content .RedeemedList .ListTitle {
+        color: #808080;
+        font-weight: 400;
+    }
+
+    .ScanDetail .DetailContent .Content .RedeemedList .ListContent {
+        color: #323232;
+        font-weight: 500;
+    }
+
+.GetVoucherByKeyin {
+    margin: 5px 0px 0px 0px;
+}
+
+.GetVoucherByKeyin .Title {
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: 500;
+    color: #0085ca;
+    text-decoration: underline;
+}
+
+    .GetVoucherByKeyin .Title .toggle-arrow {
+        position: relative;
+        width: 7px;
+        height: 7px;
+        border-top: 2px solid #0085ca;
+        border-right: 2px solid #0085ca;
+        display: inline-block;
+        vertical-align: middle;
+        transform: rotate(135deg);
+        margin: -0.5% 0px 0px 8px;
+        transition: all ease .2s;
+    }
+
+.GetVoucherByKeyin.Open .Title .toggle-arrow {
+    transform: rotate(-45deg);
+    margin-top: 0px;
+}
+
+.GetVoucherByKeyin .Content {
+    margin: 5px 0px 0px 0px;
+    text-align: center;
+    display: none;
+}
+
+    .GetVoucherByKeyin .Content label {
+        text-align: left;
+        display: block;
+    }
+
+.GetVoucherByKeyin .btn {
+    margin: 10px 0px 0px 0px;
+    padding: 6px 30px;
+}
+
+    .GetVoucherByKeyin .btn[disabled]:hover {
+        background: #adadad;
+        color: #FFFFFF;
+        border-color: #adadad;
+    }
+
+.KeyinMode .box-footer {
+    display: none;
+}
+
+.KeyinMode .GetVoucherByKeyin .Content .box-footer {
+    display: block;
+}
+
+.GetVoucherByKeyin .Content .box-footer.HideBtn {
+    position: relative;
+}
+
+    .GetVoucherByKeyin .Content .box-footer.HideBtn:before {
+        content: "";
+        display: block;
+        position: absolute;
+        left: 0px;
+        top: 0px;
+        bottom: 0px;
+        right: 0px;
+        z-index: 2;
+    }
+
+    .GetVoucherByKeyin .Content .box-footer.HideBtn .btn {
+        background: rgba(213,43,30,.65);
+        border: none;
+    }
+
