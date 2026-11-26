@@ -1,0 +1,7 @@
+https://csharp-video-tutorials.blogspot.com/2013/05/part-20-preventing-unintended-updates.html
+
+5. We then call UpdateModel() function. This should automatically update "Employee" object with data from the posted form. 
+We are also passing a string array as the second parameter. This parameter specifies the list of model properties to update. 
+This is also called as include list or white list. Notice that, we did not include "Name" property in the list. 
+This means, even if the posted form data contains value for "Name" property, 
+it will not be used to update the "Name" property of the "Employee" object.
