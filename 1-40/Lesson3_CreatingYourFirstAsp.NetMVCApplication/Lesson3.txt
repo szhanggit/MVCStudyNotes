@@ -1,0 +1,10 @@
+https://csharp-video-tutorials.blogspot.com/2013/04/creating-your-first-aspnet-mvc.html
+
+1. In the solution explorer, right click on the project and select "Properties"
+2. Click on "Web" tab
+3. Select "Use Local IIS Web Server" radio button
+4. Notice that the Project Url is set to http://localhost/MVCDemo by default
+5. Finally click on "Create Virtual Directory" button
+
+Compile it by running it.
+Browse	http://localhost/MVCDemo/Home/index
