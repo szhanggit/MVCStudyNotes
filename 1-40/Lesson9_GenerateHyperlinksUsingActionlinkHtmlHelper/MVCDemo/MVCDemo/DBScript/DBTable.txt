@@ -1,0 +1,14 @@
+﻿Drop table tblEmployee3;
+
+CREATE TABLE [dbo].[tblEmployee3](
+	[EmployeeId] [int] NOT NULL IDENTITY(1, 1),
+	[Name] [varchar](50) NULL,
+	[Gender] [varchar](50) NULL,
+	[City] varchar(100) null
+	PRIMARY KEY CLUSTERED ([EmployeeId] ASC),
+);
+
+insert into tblEmployee3 (Name, Gender, City) values ('Tom', 'Male', 'Toronto');
+insert into tblEmployee3 (Name, Gender, City) values ('Leek', 'Male', 'New York');
+insert into tblEmployee3 (Name, Gender, City) values ('Peter', 'Male', 'Shanghai');
+insert into tblEmployee3 (Name, Gender, City) values ('Mary', 'Female', 'Shanghai');
