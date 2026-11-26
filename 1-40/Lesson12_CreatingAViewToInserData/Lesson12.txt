@@ -1,0 +1,4 @@
+https://csharp-video-tutorials.blogspot.com/2013/05/part-12-creating-view-to-insert-data.html
+
+http://localhost/MVCDemo/Department
+http://localhost/MVCDemo/Employee/Index
