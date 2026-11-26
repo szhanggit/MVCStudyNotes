@@ -1,0 +1,23 @@
+https://csharp-video-tutorials.blogspot.com/2013/06/part-44-display-and-edit-templated.html
+
+Templated helpers are introduced in mvc 2. These built in templated helpers can be broadly classified into 2 categories.
+1. Display Templates
+2. Editor Templates
+
+There are 3 DISPLAY templated helpers
+@Html.Display("EmployeeData") - Used with a view that is not strongly typed. For example, if you have stored data in ViewData, then we can use this templated helper using the key that was used to store data in ViewData.
+@Html.DisplayFor(model => model) - Used with strongly typed views. If your model has properties that return complex objects, then this templated helper is very useful.
+@Html.DisplayForModel() - Used with strongly typed views. Walks thru each property, in the model to display the object.
+
+Along the same lines, there are 3 EDIT templated helpers
+@Html.Editor("EmployeeData")
+@Html.EditorFor(model => model)
+@Html.EditorForModel()
+
+To associate metadata with model class properties, we use attributes. In the previous sessions of this video series, we have discussed about using various data annotations attributes. 
+These templated helpers use metadata associated with the model to render the user interface.
+
+The built-in display and edit templated helpers can be very easily customised. We will discuss this in a later video session.
+
+http://localhost/MVCDemo/Home/Details/1
+http://localhost/MVCDemo/Home/Details2/1
