@@ -1,0 +1,9 @@
+https://csharp-video-tutorials.blogspot.com/2013/05/part-15-updatemodel-function-in-mvc.html
+
+2. Instead of passing the individual properties of "Employee" object as parameters to the "Create" action method, 
+we are now passing the "Employee" object itself.
+
+3. Instead of passing "Employee" object as a parameter to "Create_Post()" action method, 
+we are creating an instance of an "Employee" object with in the function, and updating it using "UpdateModel()" function. 
+"UpdateModel()" function inspects all the HttpRequest inputs such as posted Form data, QueryString, Cookies and Server variables and populate the employee object.
+
