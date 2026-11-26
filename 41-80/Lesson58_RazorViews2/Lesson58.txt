@@ -1,0 +1,22 @@
+https://csharp-video-tutorials.blogspot.com/2013/07/part-58-razor-views-in-mvc-continued.html
+
+Use @* *@ to comment in razor views
+@*This is a comment
+in razor views*@
+
+
+Using explicit code nugget
+@for (int i = 1; i <= 5; i++)
+{
+    <img src="~/Images/@(i).png" />
+}
+
+@ symbol is used as code delimiter in razor views. However, razor is smart enough to recognize the format of internet email address and not to treat the @ symbol as a code delimiter.
+This is my email address<br />
+<b>kudvenkat@gmail.com</b>
+
+Use @ symbol to escape @
+I will meet you @@ office
+
+Output:
+I will meet you @ office
