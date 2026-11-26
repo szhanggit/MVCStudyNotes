@@ -1,0 +1,4 @@
+
+@Html.ValidationSummary(true)	model-level errors.
+
+By contrast, model-level errors can be used when there is some problem arising from an interaction between two or more property values.

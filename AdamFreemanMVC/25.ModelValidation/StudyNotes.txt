@@ -1,0 +1,5 @@
+UsingAlternativeValidationTechniques		useful
+
+Install-Package jQuery –version 1.10.2
+Install-Package jQuery.Validation –version 1.11.1
+Install-Package Microsoft.jQuery.Unobtrusive.Validation –version 3.0.0
