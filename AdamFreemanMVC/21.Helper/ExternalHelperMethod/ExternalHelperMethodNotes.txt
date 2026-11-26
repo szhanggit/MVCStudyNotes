@@ -1,0 +1,3 @@
+If you would like to display a html string, make sure that you input it into MvcHtmlString.
+
+return new MvcHtmlString(result);
