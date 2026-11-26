@@ -1,0 +1,4 @@
+https://csharp-video-tutorials.blogspot.com/2013/05/part-25-insert-update-delete-in-mvc.html
+
+Right click on the "Models" folder and add "ADO.NET Entity Data Model". 
+Set Name = EmployeeDataModel.edmx. 
