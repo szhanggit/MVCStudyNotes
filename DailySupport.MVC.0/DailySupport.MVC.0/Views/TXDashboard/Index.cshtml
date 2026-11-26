@@ -1,0 +1,242 @@
+﻿@model DailySupport.MVC._0.Models.LogMessage
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+<p>
+    <b>MoveBatchLog</b>
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.moveBatchLogList.First().BatchName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.moveBatchLogList.First().ExecuteStartTime)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.moveBatchLogList.First().ExecutePeriod)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.moveBatchLogList.First().Diff)
+        </th>
+    </tr>
+    @if (Model.moveBatchLogList.Count() == 0)
+    {
+        <tr>
+            <td colspan="4">
+                Everything is fine here:)
+            </td>
+        </tr>
+    }
+    else
+    {
+        foreach (var item in Model.moveBatchLogList)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.BatchName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ExecuteStartTime)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ExecutePeriod)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Diff)
+                </td>
+            </tr>
+        }
+    }
+</table>
+
+
+<br />
+<br />
+
+
+<p>
+    <b>AdoraBatchLog</b>
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.adoraBatchLogList.First().BatchName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.adoraBatchLogList.First().ExecuteStartTime)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.adoraBatchLogList.First().ExecutePeriod)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.adoraBatchLogList.First().Diff)
+        </th>
+    </tr>
+    @if (Model.adoraBatchLogList.Count() == 0)
+    {
+        <tr>
+            <td colspan="4">
+                Everything is fine here:)
+            </td>
+        </tr>
+    }
+    else
+    {
+        foreach (var item in Model.adoraBatchLogList)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.BatchName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ExecuteStartTime)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ExecutePeriod)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Diff)
+                </td>
+            </tr>
+        }
+    }
+</table>
+
+
+
+
+<br />
+<br />
+
+
+<p>
+    <b>Dive Email Message</b>
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.diveEmailMessageList.First().TaskId)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.diveEmailMessageList.First().MessageStatus)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.diveEmailMessageList.First().MessageLocalId)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.diveEmailMessageList.First().CreatedOn)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.diveEmailMessageList.First().SentOn)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.diveEmailMessageList.First().Comment)
+        </th>
+    </tr>
+    @if (Model.diveEmailMessageList.Count() == 0)
+    {
+        <tr>
+            <td colspan="6">
+                Everything is fine here:)
+            </td>
+        </tr>
+    }
+    else
+    {
+        foreach (var item in Model.diveEmailMessageList)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TaskId)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MessageStatus)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MessageLocalId)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CreatedOn)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SentOn)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Comment)
+                </td>
+            </tr>
+        }
+    }
+</table>
+
+
+
+
+<br />
+<br />
+
+
+<p>
+    <b>Dive Slms Message</b>
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.diveSlmsMessageList.First().TaskId)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.diveSlmsMessageList.First().MessageStatus)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.diveSlmsMessageList.First().MessageLocalId)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.diveSlmsMessageList.First().CreatedOn)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.diveSlmsMessageList.First().SentOn)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.diveSlmsMessageList.First().Comment)
+        </th>
+    </tr>
+    @if (Model.diveSlmsMessageList.Count() == 0)
+    {
+        <tr>
+            <td colspan="6">
+                Everything is fine here:)
+            </td>
+        </tr>
+    }
+    else
+    {
+        foreach (var item in Model.diveSlmsMessageList)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TaskId)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MessageStatus)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MessageLocalId)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CreatedOn)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SentOn)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Comment)
+                </td>
+            </tr>
+        }
+    }
+</table>
