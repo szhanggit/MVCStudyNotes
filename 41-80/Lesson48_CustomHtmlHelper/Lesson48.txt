@@ -1,0 +1,20 @@
+https://csharp-video-tutorials.blogspot.com/2013/07/part-48-custom-html-helpers-in-mvc.html
+
+
+
+To use the custom Image() html helper in Details.cshtml view, please include the folowing using statement in Details.cshtml
+@using MVCDemo.CustomHtmlHelpers;
+
+As we intend to use this Image() html helper, in all our views, let's include "MVCDemo.CustomHtmlHelpers" namespace in web.config. This eliminates the need to include the namespace, in every view.
+<system.web.webPages.razor>
+  <pages pageBaseType="System.Web.Mvc.WebViewPage">
+    <namespaces>
+      <add namespace="System.Web.Mvc" />
+      <add namespace="System.Web.Mvc.Ajax" />
+      <add namespace="System.Web.Mvc.Html" />
+      <add namespace="System.Web.Routing" />
+      <add namespace="MVCDemo.CustomHtmlHelpers" />
+    </namespaces>
+  </pages>
+  <host ....../>
+</system.web.webPages.razor>
