@@ -1,0 +1,7 @@
+https://www.youtube.com/watch?v=TvkR_AZVR2I&list=PL6n9fhu94yhVm6S8I2xd6nYz2ZORd7X2v&index=2
+
+
+
+Check the version of MVC:
+Expand "References" folder and check System.Web.Mvc
+typeof(Controller).Assembly.GetName().Version.ToString();
