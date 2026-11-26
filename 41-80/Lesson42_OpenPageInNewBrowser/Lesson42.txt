@@ -1,0 +1,23 @@
+https://csharp-video-tutorials.blogspot.com/2013/06/part-42-opening-page-in-new-browser.html
+
+localhost/MVCDemo/Home/Details/1
+When you click on the personal website link, the target page will open in the same window.
+
+If you want the page to open in a new window,
+1. Right click on "Views" folder, and add "Shared" folder. 
+2. Right click on "Shared" folder, and add "DisplayTemplates" folder. 
+3. Right click on DisplayTemplates folder, and add a view. Set "Url" as the name and use Razor view engine.
+4. Copy and paste the following code in Url.cshtml view
+<a href="@ViewData.Model" target="_blank">@ViewData.Model</a>
+
+That's it. Build the application and click on the link. Notice that, the page, now opens in a new window. The downside of this approach is that, from now on all the links, will open in a new window. To overcome this, follow these steps.
+1. Rename Url.cshtml to OpenInNewWindow.cshtml
+2. Decorate "PersonalWebSite" property in EmployeeMetaData class with UIHint attribute and specify the name of the template to use. In our case, the name of the template is "OpenInNewWindow".
+public class EmployeeMetaData
+{
+    [DataType(DataType.Url)]
+    [UIHint("OpenInNewWindow")]
+    public string PersonalWebSite { get; set; }
+}
+
+So, UIHint attribute is used to specify the name of the template to use to display the data field.
