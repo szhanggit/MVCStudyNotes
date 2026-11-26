@@ -1,0 +1,14 @@
+https://csharp-video-tutorials.blogspot.com/2013/04/part-5-views-in-mvc-application.html
+
+Understand that, ViewBag & ViewData is a mechanism to pass data from the controller to the view. 
+
+
+ActionResult
+ViewResult derived from ActionResult
+
+
+    @foreach (string strCountry in ViewBag.Countries)
+    {
+        <li>@strCountry</li>
+    }
+If there is no @ in front of strCountry, compiler will treat <li>strCountry</li> as a piece of text.
