@@ -1,0 +1,2 @@
+Before the MVC Framework invokes an action, it inspects the method definition to see if it has attributes that implement the
+interfaces listed in Table 18-2.
