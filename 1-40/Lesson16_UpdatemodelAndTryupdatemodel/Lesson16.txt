@@ -1,0 +1,4 @@
+https://csharp-video-tutorials.blogspot.com/2013/05/part-16-difference-between-updatemodel.html
+
+So, the difference is UpdateModel() throws an exception if validation fails, where as TryUpdateModel() will never throw an exception. 
+The similarity is, both the functions are used to update the Model with the Form values and perform the validations.
