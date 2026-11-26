@@ -1,0 +1,31 @@
+﻿@model IEnumerable<MVCDemo.Models.Employee>
+
+<div style="font-family:Arial">
+    <h2>Employee List</h2>
+
+    @using (Html.BeginForm("Delete", "Home", FormMethod.Post))
+    {
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>
+                        Select
+                    </th>
+                    <th>
+                        Name
+                    </th>
+                    <th>
+                        Gender
+                    </th>
+                    <th>
+                        Email
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                @Html.EditorForModel()
+            </tbody>
+        </table>
+        <input type="submit" value="Delete selected employees" />
+    }
+</div>
