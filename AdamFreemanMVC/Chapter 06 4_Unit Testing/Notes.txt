@@ -1,0 +1,7 @@
+Steps to use Ninject:
+1. Create the class: class NinjectDependencyResolver : IDependencyResolver
+2. Register in NinjectWebCommon in App_Start
+        private static void RegisterServices(IKernel kernel)
+        {
+            System.Web.Mvc.DependencyResolver.SetResolver(new UsingNinject.Infrastructure.NinjectDependencyResolver(kernel));
+        }        

@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.421
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UsingNinject", "UsingNinject\UsingNinject.csproj", "{47BFB8CA-747B-4BD0-ABBF-97550EAB120B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UsingNinject.Tests", "UsingNinject.Tests\UsingNinject.Tests.csproj", "{5AA1E1D5-869B-423E-A20E-52CA26A28713}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{47BFB8CA-747B-4BD0-ABBF-97550EAB120B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{47BFB8CA-747B-4BD0-ABBF-97550EAB120B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{47BFB8CA-747B-4BD0-ABBF-97550EAB120B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{47BFB8CA-747B-4BD0-ABBF-97550EAB120B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5AA1E1D5-869B-423E-A20E-52CA26A28713}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5AA1E1D5-869B-423E-A20E-52CA26A28713}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5AA1E1D5-869B-423E-A20E-52CA26A28713}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5AA1E1D5-869B-423E-A20E-52CA26A28713}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7CA530C6-5503-49C9-A1B6-744A0A730BB3}
+	EndGlobalSection
+EndGlobal
