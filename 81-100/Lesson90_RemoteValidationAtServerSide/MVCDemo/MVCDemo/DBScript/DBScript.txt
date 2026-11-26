@@ -1,0 +1,14 @@
+﻿Create table tblUsers
+(
+ [Id] int primary key identity,
+ [FullName] nvarchar(50),
+ [UserName] nvarchar(50),
+ [Password] nvarchar(50) 
+)
+
+
+insert into tblUsers (FullName, UserName, [Password]) values ('Spiderman', 'Spiderman', 'asdf');
+insert into tblUsers (FullName, UserName, [Password]) values ('Superman', 'Superman', 'asdf');
+insert into tblUsers (FullName, UserName, [Password]) values ('Batman', 'Batman', 'asdf');
+insert into tblUsers (FullName, UserName, [Password]) values ('SeaKing', 'SeaKing', 'asdf');
+insert into tblUsers (FullName, UserName, [Password]) values ('WonderfulLady', 'WonderfulLady', 'asdf');
