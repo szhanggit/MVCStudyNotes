@@ -1,0 +1,54 @@
+﻿Create table tblDepartment
+(
+ Id int primary key identity,
+ Name nvarchar(50)
+)
+
+Insert into tblDepartment values('IT')
+Insert into tblDepartment values('HR')
+Insert into tblDepartment values('Payroll')
+
+
+
+Create table tblEmployee4
+(
+ EmployeeId int Primary Key Identity(1,1),
+ Name nvarchar(50),
+ Gender nvarchar(10),
+ City nvarchar(50),
+ DepartmentId int
+)
+
+Alter table tblEmployee4
+add foreign key (DepartmentId)
+references tblDepartment(Id)
+
+Insert into tblEmployee4 values('Mark','Male','London',1)
+Insert into tblEmployee4 values('John','Male','Chennai',3)
+Insert into tblEmployee4 values('Mary','Female','New York',3)
+Insert into tblEmployee4 values('Mike','Male','Sydeny',2)
+Insert into tblEmployee4 values('Scott','Male','London',1)
+Insert into tblEmployee4 values('Pam','Female','Falls Church',2)
+Insert into tblEmployee4 values('Todd','Male','Sydney',1)
+Insert into tblEmployee4 values('Ben','Male','New Delhi',2)
+Insert into tblEmployee4 values('Sara','Female','London',1)
+
+
+ALTER TABLE tblDepartment
+ADD IsSelected BIT
+
+Update tblDepartment Set IsSelected = 1 Where Id = 2
+
+
+CREATE TABLE tblCity
+(
+ ID INT IDENTITY PRIMARY KEY,
+ Name NVARCHAR(100) NOT NULL,
+ IsSelected BIT NOT NULL
+)
+
+Insert into tblCity values ('London', 0)
+Insert into tblCity values ('New York', 0)
+Insert into tblCity values ('Sydney', 1)
+Insert into tblCity values ('Mumbai', 0)
+Insert into tblCity values ('Cambridge', 0)
