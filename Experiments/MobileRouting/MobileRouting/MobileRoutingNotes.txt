@@ -1,0 +1,10 @@
+﻿Google Search Key:
+cshtml mobile
+
+https://docs.microsoft.com/en-us/aspnet/mvc/overview/older-versions/aspnet-mvc-4-mobile-features
+https://docs.microsoft.com/en-us/aspnet/web-pages/overview/mobile/rendering-aspnet-web-pages-sites-for-mobile-devices
+
+https://www.codeproject.com/Tips/704007/Desktop-and-Mobile-Browser-View-in-MVC
+https://www.dotnetcurry.com/aspnet-mvc/877/mobile-friendly-aspnet-mvc-website
+https://www.c-sharpcorner.com/UploadFile/4b0136/introducing-mobile-site-in-mvc-5-and-jquery-mobile/
+https://github.com/microsoftarchive/mobile-web/blob/master/MileageStats.Web/Views/Shared/_Layout.Mobile.cshtml
