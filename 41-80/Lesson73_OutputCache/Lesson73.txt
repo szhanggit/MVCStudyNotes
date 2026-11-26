@@ -1,0 +1,11 @@
+﻿https://csharp-video-tutorials.blogspot.com/2013/08/part-73-outputcache-attribute-in-mvc.html
+
+Step 3: Modify the Index() action method in HomeController as shown below. 
+Notice that, we are using OutPutCache attribute to cache the content returned by Index() action method for 10 seconds.
+[OutputCache(Duration = 10)]
+public ActionResult Index()
+{
+    System.Threading.Thread.Sleep(3000);
+    return View(db.Employees.ToList());
+}
+
