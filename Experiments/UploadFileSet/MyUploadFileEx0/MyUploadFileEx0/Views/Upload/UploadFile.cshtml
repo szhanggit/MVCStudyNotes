@@ -1,0 +1,46 @@
+﻿@{
+    ViewBag.Title = "UploadFile";
+}
+
+<h2>UploadFile</h2>
+<div class="alert">
+    <span class="closebtn">&times;</span>
+    <strong>Danger!</strong> Indicates a dangerous or potentially negative action.
+</div>
+
+<div class="alert success" id="mybar">
+    <span class="closebtn">&times;</span>
+    <strong>Success!</strong> <span id="warningText"></span>
+</div>
+
+<div class="alert info">
+    <span class="closebtn">&times;</span>
+    <strong>Info!</strong> Indicates a neutral informative change or action.
+</div>
+
+<div class="alert warning">
+    <span class="closebtn">&times;</span>
+    <strong>Warning!</strong> Indicates a warning that might need attention.
+</div>
+
+
+<div>
+    <input type="hidden" id="processingGUID" />
+    <input type="file" id="Files" /><br />
+    <input type="button" value="Upload" onclick="return OnButtonClick('/Upload/UploadPost','/Upload/Progress');" />
+    <br />
+    <div id="myProgress">
+        <div id="myBar"></div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+<script src="https://code.jquery.com/jquery-1.10.2.js"></script>
+<script src="https://code.jquery.com/ui/1.10.4/jquery-ui.js"></script>
+<script src="~/Scripts/progress.js"></script>

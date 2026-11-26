@@ -1,0 +1,41 @@
+Upload Component:
+D:\E\eVoucher\Git\03.EV.MO\02.Development\02.SourceCode\eVoucher.MO.Web\UserControls\UploadFileControl.ascx
+D:\E\eVoucher\Git\03.EV.MO\02.Development\02.SourceCode\eVoucher.MO.Web\UserControls\UploadFileControl.ascx.cs
+Page to use the component:
+D:\E\eVoucher\Git\03.EV.MO\02.Development\02.SourceCode\eVoucher.MO.Web\Pages\CreateBatchTransaction.aspx
+            <ufc:UploadFileControl ID="uploadFileControl" runat="server" QueryStatusUrl="../Handlers/ProductUploadQueryhandler.ashx"
+                FileUploadUrl="../Handlers/BatchTransactionUploadHandler.ashx"
+                QueryInterval="2000" enabled="true" />
+
+Ajax call on server end:
+D:\E\eVoucher\Git\03.EV.MO\02.Development\02.SourceCode\eVoucher.MO.Web\Handlers\BatchTransactionUploadHandler.ashx.cs
+
+
+c# mvc read content in uploaded file
+
+https://www.c-sharpcorner.com/UploadFile/sourabh_mishra1/fileupload-in-Asp-Net-mvc/
+https://www.c-sharpcorner.com/article/asp-net-mvc-form-with-file-upload/
+https://www.aurigma.com/upload-suite/developers/aspnet-mvc/how-to-upload-files-in-aspnet-mvc
+
+
+asp.net mvc upload multiple files
+https://www.c-sharpcorner.com/article/uploading-multiple-files-in-asp-net-mvc/
+https://www.mikesdotnetting.com/article/287/uploading-multiple-files-with-asp-net-mvc
+https://parallelcodes.com/asp-net-mvc-upload-multiple-files-using-httppostedfilebase/
+
+
+asp.net mvc upload file progress bar
+https://www.c-sharpcorner.com/article/file-upload-with-jquery-progress-bar-in-asp-mvc/
+https://stackoverflow.com/questions/24545780/bootstrap-progress-bar-for-mvc-file-upload	(focus on client side)
+https://www.syncfusion.com/aspnet-mvc-ui-controls/file-upload
+https://qawithexperts.com/article/asp.net/jquery-file-upload-with-progress-bar-in-aspnet-mvc/144
+
+
+
+
+File Upload
+File Download
+Multifile Upload
+File Upload Progress Bar
+Display Result
+After upload image, move it

@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="ClubMemberDataClasses">
+  <DataContextMoniker Name="/ClubMemberDataClassesDataContext" />
+  <nestedChildShapes>
+    <classShape Id="dbac6877-1948-42d0-8fd5-67222fe39fa3" absoluteBounds="3.75, 2.25, 2, 1.5373050944010416">
+      <DataClassMoniker Name="/ClubMemberDataClassesDataContext/tblMembers" />
+      <nestedChildShapes>
+        <elementListCompartment Id="4e566e97-3cf5-47cf-8f1c-821ff2ee311c" absoluteBounds="3.7649999999999997, 2.71, 1.9700000000000002, 0.97730509440104174" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

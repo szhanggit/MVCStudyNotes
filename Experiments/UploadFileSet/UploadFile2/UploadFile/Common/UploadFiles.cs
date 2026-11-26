@@ -1,0 +1,12 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace UploadFile.Common
+{
+    public class UploadFiles
+    {
+        public FilesStatus[] files { get; set; }
+    }
+}
