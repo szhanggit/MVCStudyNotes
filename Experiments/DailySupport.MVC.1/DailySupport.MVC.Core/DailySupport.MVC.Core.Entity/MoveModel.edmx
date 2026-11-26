@@ -1,0 +1,510 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="GR_EV_UAT_MOVEModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="BatchLog">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ProgramId" Type="int" />
+          <Property Name="BatchName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="ExecuteStartTime" Type="datetime" Nullable="false" />
+          <Property Name="ExecuteEndTime" Type="datetime" />
+          <Property Name="DataStartTime" Type="datetime" />
+          <Property Name="DataEndTime" Type="datetime" />
+          <Property Name="DataCount" Type="int" Nullable="false" />
+          <Property Name="Status" Type="tinyint" Nullable="false" />
+          <Property Name="IsVerifiedSuccess" Type="bit" />
+          <Property Name="DataEndTimeL" Type="bigint" />
+        </EntityType>
+        <EntityType Name="BusinessModel">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IsPrepaid" Type="bit" Nullable="false" />
+          <Property Name="DisplayNameId" Type="int" Nullable="false" />
+          <Property Name="FinanceFormulaType" Type="tinyint" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ClientQuotation">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ClientId" Type="int" Nullable="false" />
+          <Property Name="QuotationNumber" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="ValidFrom" Type="datetime" Nullable="false" />
+          <Property Name="ValidTo" Type="datetime" Nullable="false" />
+          <Property Name="ProjectCode" Type="varchar" MaxLength="50" />
+          <Property Name="ProjectName" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="QuotationType" Type="tinyint" Nullable="false" />
+          <Property Name="BusinessModelId" Type="int" Nullable="false" />
+          <Property Name="Sales" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ContactName" Type="nvarchar" MaxLength="50" />
+          <Property Name="ContactPosition" Type="nvarchar" MaxLength="50" />
+          <Property Name="ContactEmail" Type="varchar" MaxLength="100" />
+          <Property Name="ContactPhone" Type="varchar" MaxLength="50" />
+          <Property Name="Status" Type="tinyint" Nullable="false" />
+          <Property Name="BusinessTypeId" Type="int" Nullable="false" />
+          <Property Name="EndClientId" Type="int" Nullable="false" />
+          <Property Name="CampaignType1Id" Type="int" Nullable="false" />
+          <Property Name="CampaignType2Id" Type="int" Nullable="false" />
+          <Property Name="AdvanceBilling" Type="bit" Nullable="false" />
+          <Property Name="ServiceFeeType" Type="smallint" Nullable="false" />
+          <Property Name="IsIgnoreIssueNumberLimit" Type="bit" Nullable="false" />
+          <Property Name="SalesEmail" Type="nvarchar" MaxLength="255" />
+          <Property Name="BillingFrequency" Type="int" Nullable="false" />
+          <Property Name="BillingDate" Type="int" Nullable="false" />
+          <Property Name="PaymentTerm" Type="int" Nullable="false" />
+          <Property Name="BBXAdvanceBilling" Type="bit" Nullable="false" />
+          <Property Name="AutoCreateBilling" Type="bit" Nullable="false" />
+          <Property Name="FinanceEmail" Type="nvarchar" MaxLength="255" />
+          <Property Name="ModifiedOn" Type="datetime" />
+          <Property Name="SubBusinessModelId" Type="int" />
+          <Property Name="FinanceExpireDays" Type="int" />
+          <Property Name="CreatedBySystem" Type="bit" />
+          <Property Name="EmailHeaderMId" Type="int" />
+          <Property Name="EmailFooterMId" Type="int" />
+        </EntityType>
+        <EntityType Name="Dictionary">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Category" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="DisplayName" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="ParentId" Type="int" />
+        </EntityType>
+        <Association Name="FK_BusinessModel_Dictionary_DisplayNameId">
+          <End Role="Dictionary" Type="Self.Dictionary" Multiplicity="1" />
+          <End Role="BusinessModel" Type="Self.BusinessModel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Dictionary">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="BusinessModel">
+              <PropertyRef Name="DisplayNameId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ClientQuotation_BusinessModule_BusinessModuleId">
+          <End Role="BusinessModel" Type="Self.BusinessModel" Multiplicity="1" />
+          <End Role="ClientQuotation" Type="Self.ClientQuotation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BusinessModel">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ClientQuotation">
+              <PropertyRef Name="BusinessModelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ClientQuotation_Dictionary_BusinessTypeId">
+          <End Role="Dictionary" Type="Self.Dictionary" Multiplicity="1" />
+          <End Role="ClientQuotation" Type="Self.ClientQuotation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Dictionary">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ClientQuotation">
+              <PropertyRef Name="BusinessTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ClientQuotation_Dictionary_CampaignType1Id">
+          <End Role="Dictionary" Type="Self.Dictionary" Multiplicity="1" />
+          <End Role="ClientQuotation" Type="Self.ClientQuotation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Dictionary">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ClientQuotation">
+              <PropertyRef Name="CampaignType1Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ClientQuotation_Dictionary_CampaignType2Id">
+          <End Role="Dictionary" Type="Self.Dictionary" Multiplicity="1" />
+          <End Role="ClientQuotation" Type="Self.ClientQuotation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Dictionary">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ClientQuotation">
+              <PropertyRef Name="CampaignType2Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Dictionary_Dictionary_ParentId">
+          <End Role="Dictionary" Type="Self.Dictionary" Multiplicity="0..1" />
+          <End Role="Dictionary1" Type="Self.Dictionary" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Dictionary">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Dictionary1">
+              <PropertyRef Name="ParentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="spMoveCheckingData" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <EntityContainer Name="GR_EV_UAT_MOVEModelStoreContainer">
+          <EntitySet Name="BatchLog" EntityType="Self.BatchLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="BusinessModel" EntityType="Self.BusinessModel" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ClientQuotation" EntityType="Self.ClientQuotation" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Dictionary" EntityType="Self.Dictionary" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_BusinessModel_Dictionary_DisplayNameId" Association="Self.FK_BusinessModel_Dictionary_DisplayNameId">
+            <End Role="Dictionary" EntitySet="Dictionary" />
+            <End Role="BusinessModel" EntitySet="BusinessModel" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ClientQuotation_BusinessModule_BusinessModuleId" Association="Self.FK_ClientQuotation_BusinessModule_BusinessModuleId">
+            <End Role="BusinessModel" EntitySet="BusinessModel" />
+            <End Role="ClientQuotation" EntitySet="ClientQuotation" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ClientQuotation_Dictionary_BusinessTypeId" Association="Self.FK_ClientQuotation_Dictionary_BusinessTypeId">
+            <End Role="Dictionary" EntitySet="Dictionary" />
+            <End Role="ClientQuotation" EntitySet="ClientQuotation" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ClientQuotation_Dictionary_CampaignType1Id" Association="Self.FK_ClientQuotation_Dictionary_CampaignType1Id">
+            <End Role="Dictionary" EntitySet="Dictionary" />
+            <End Role="ClientQuotation" EntitySet="ClientQuotation" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ClientQuotation_Dictionary_CampaignType2Id" Association="Self.FK_ClientQuotation_Dictionary_CampaignType2Id">
+            <End Role="Dictionary" EntitySet="Dictionary" />
+            <End Role="ClientQuotation" EntitySet="ClientQuotation" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Dictionary_Dictionary_ParentId" Association="Self.FK_Dictionary_Dictionary_ParentId">
+            <End Role="Dictionary" EntitySet="Dictionary" />
+            <End Role="Dictionary1" EntitySet="Dictionary" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="GR_EV_UAT_MOVEModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="BatchLog">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ProgramId" Type="Int32" />
+          <Property Name="BatchName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ExecuteStartTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ExecuteEndTime" Type="DateTime" Precision="3" />
+          <Property Name="DataStartTime" Type="DateTime" Precision="3" />
+          <Property Name="DataEndTime" Type="DateTime" Precision="3" />
+          <Property Name="DataCount" Type="Int32" Nullable="false" />
+          <Property Name="Status" Type="Byte" Nullable="false" />
+          <Property Name="IsVerifiedSuccess" Type="Boolean" />
+          <Property Name="DataEndTimeL" Type="Int64" />
+        </EntityType>
+        <EntityContainer Name="GR_EV_UAT_MOVEEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="BatchLogs" EntityType="Self.BatchLog" />
+          <FunctionImport Name="spMoveCheckingData" ReturnType="Collection(GR_EV_UAT_MOVEModel.spMoveCheckingData_Result)" />
+          <EntitySet Name="ClientQuotations" EntityType="GR_EV_UAT_MOVEModel.ClientQuotation" />
+          <EntitySet Name="Dictionaries" EntityType="GR_EV_UAT_MOVEModel.Dictionary" />
+          <AssociationSet Name="FK_ClientQuotation_Dictionary_BusinessTypeId" Association="GR_EV_UAT_MOVEModel.FK_ClientQuotation_Dictionary_BusinessTypeId">
+            <End Role="Dictionary" EntitySet="Dictionaries" />
+            <End Role="ClientQuotation" EntitySet="ClientQuotations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ClientQuotation_Dictionary_CampaignType1Id" Association="GR_EV_UAT_MOVEModel.FK_ClientQuotation_Dictionary_CampaignType1Id">
+            <End Role="Dictionary" EntitySet="Dictionaries" />
+            <End Role="ClientQuotation" EntitySet="ClientQuotations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ClientQuotation_Dictionary_CampaignType2Id" Association="GR_EV_UAT_MOVEModel.FK_ClientQuotation_Dictionary_CampaignType2Id">
+            <End Role="Dictionary" EntitySet="Dictionaries" />
+            <End Role="ClientQuotation" EntitySet="ClientQuotations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Dictionary_Dictionary_ParentId" Association="GR_EV_UAT_MOVEModel.FK_Dictionary_Dictionary_ParentId">
+            <End Role="Dictionary" EntitySet="Dictionaries" />
+            <End Role="Dictionary1" EntitySet="Dictionaries" />
+          </AssociationSet>
+          <EntitySet Name="BusinessModels" EntityType="GR_EV_UAT_MOVEModel.BusinessModel" />
+          <AssociationSet Name="FK_BusinessModel_Dictionary_DisplayNameId" Association="GR_EV_UAT_MOVEModel.FK_BusinessModel_Dictionary_DisplayNameId">
+            <End Role="Dictionary" EntitySet="Dictionaries" />
+            <End Role="BusinessModel" EntitySet="BusinessModels" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ClientQuotation_BusinessModule_BusinessModuleId" Association="GR_EV_UAT_MOVEModel.FK_ClientQuotation_BusinessModule_BusinessModuleId">
+            <End Role="BusinessModel" EntitySet="BusinessModels" />
+            <End Role="ClientQuotation" EntitySet="ClientQuotations" />
+          </AssociationSet>
+        </EntityContainer>
+        <ComplexType Name="spMoveCheckingData_Result">
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="String" Name="BatchName" Nullable="true" MaxLength="100" />
+          <Property Type="DateTime" Name="ExecuteStartTime" Nullable="true" Precision="23" />
+          <Property Type="Decimal" Name="ExecutePeriod" Nullable="true" Precision="20" Scale="2" />
+          <Property Type="Int32" Name="Status" Nullable="true" />
+          <Property Type="Int32" Name="Diff" Nullable="true" />
+          <Property Type="Int32" Name="IsGood" Nullable="true" />
+        </ComplexType>
+        <EntityType Name="ClientQuotation">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ClientId" Type="Int32" Nullable="false" />
+          <Property Name="QuotationNumber" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ValidFrom" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ValidTo" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ProjectCode" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ProjectName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="QuotationType" Type="Byte" Nullable="false" />
+          <Property Name="BusinessModelId" Type="Int32" Nullable="false" />
+          <Property Name="Sales" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ContactName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ContactPosition" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ContactEmail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ContactPhone" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Status" Type="Byte" Nullable="false" />
+          <Property Name="BusinessTypeId" Type="Int32" Nullable="false" />
+          <Property Name="EndClientId" Type="Int32" Nullable="false" />
+          <Property Name="CampaignType1Id" Type="Int32" Nullable="false" />
+          <Property Name="CampaignType2Id" Type="Int32" Nullable="false" />
+          <Property Name="AdvanceBilling" Type="Boolean" Nullable="false" />
+          <Property Name="ServiceFeeType" Type="Int16" Nullable="false" />
+          <Property Name="IsIgnoreIssueNumberLimit" Type="Boolean" Nullable="false" />
+          <Property Name="SalesEmail" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="BillingFrequency" Type="Int32" Nullable="false" />
+          <Property Name="BillingDate" Type="Int32" Nullable="false" />
+          <Property Name="PaymentTerm" Type="Int32" Nullable="false" />
+          <Property Name="BBXAdvanceBilling" Type="Boolean" Nullable="false" />
+          <Property Name="AutoCreateBilling" Type="Boolean" Nullable="false" />
+          <Property Name="FinanceEmail" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="ModifiedOn" Type="DateTime" Precision="3" />
+          <Property Name="SubBusinessModelId" Type="Int32" />
+          <Property Name="FinanceExpireDays" Type="Int32" />
+          <Property Name="CreatedBySystem" Type="Boolean" />
+          <Property Name="EmailHeaderMId" Type="Int32" />
+          <Property Name="EmailFooterMId" Type="Int32" />
+          <NavigationProperty Name="Dictionary" Relationship="GR_EV_UAT_MOVEModel.FK_ClientQuotation_Dictionary_BusinessTypeId" FromRole="ClientQuotation" ToRole="Dictionary" />
+          <NavigationProperty Name="Dictionary1" Relationship="GR_EV_UAT_MOVEModel.FK_ClientQuotation_Dictionary_CampaignType1Id" FromRole="ClientQuotation" ToRole="Dictionary" />
+          <NavigationProperty Name="Dictionary2" Relationship="GR_EV_UAT_MOVEModel.FK_ClientQuotation_Dictionary_CampaignType2Id" FromRole="ClientQuotation" ToRole="Dictionary" />
+          <NavigationProperty Name="BusinessModel" Relationship="GR_EV_UAT_MOVEModel.FK_ClientQuotation_BusinessModule_BusinessModuleId" FromRole="ClientQuotation" ToRole="BusinessModel" />
+        </EntityType>
+        <EntityType Name="Dictionary">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Category" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DisplayName" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="ParentId" Type="Int32" Nullable="true" />
+          <NavigationProperty Name="ClientQuotations" Relationship="GR_EV_UAT_MOVEModel.FK_ClientQuotation_Dictionary_BusinessTypeId" FromRole="Dictionary" ToRole="ClientQuotation" />
+          <NavigationProperty Name="ClientQuotations1" Relationship="GR_EV_UAT_MOVEModel.FK_ClientQuotation_Dictionary_CampaignType1Id" FromRole="Dictionary" ToRole="ClientQuotation" />
+          <NavigationProperty Name="ClientQuotations2" Relationship="GR_EV_UAT_MOVEModel.FK_ClientQuotation_Dictionary_CampaignType2Id" FromRole="Dictionary" ToRole="ClientQuotation" />
+          <NavigationProperty Name="Dictionary1" Relationship="GR_EV_UAT_MOVEModel.FK_Dictionary_Dictionary_ParentId" FromRole="Dictionary" ToRole="Dictionary1" />
+          <NavigationProperty Name="Dictionary2" Relationship="GR_EV_UAT_MOVEModel.FK_Dictionary_Dictionary_ParentId" FromRole="Dictionary1" ToRole="Dictionary" />
+          <NavigationProperty Name="BusinessModels" Relationship="GR_EV_UAT_MOVEModel.FK_BusinessModel_Dictionary_DisplayNameId" FromRole="Dictionary" ToRole="BusinessModel" />
+        </EntityType>
+        <Association Name="FK_ClientQuotation_Dictionary_BusinessTypeId">
+          <End Type="GR_EV_UAT_MOVEModel.Dictionary" Role="Dictionary" Multiplicity="1" />
+          <End Type="GR_EV_UAT_MOVEModel.ClientQuotation" Role="ClientQuotation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Dictionary">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ClientQuotation">
+              <PropertyRef Name="BusinessTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ClientQuotation_Dictionary_CampaignType1Id">
+          <End Type="GR_EV_UAT_MOVEModel.Dictionary" Role="Dictionary" Multiplicity="1" />
+          <End Type="GR_EV_UAT_MOVEModel.ClientQuotation" Role="ClientQuotation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Dictionary">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ClientQuotation">
+              <PropertyRef Name="CampaignType1Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ClientQuotation_Dictionary_CampaignType2Id">
+          <End Type="GR_EV_UAT_MOVEModel.Dictionary" Role="Dictionary" Multiplicity="1" />
+          <End Type="GR_EV_UAT_MOVEModel.ClientQuotation" Role="ClientQuotation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Dictionary">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ClientQuotation">
+              <PropertyRef Name="CampaignType2Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Dictionary_Dictionary_ParentId">
+          <End Type="GR_EV_UAT_MOVEModel.Dictionary" Role="Dictionary" Multiplicity="0..1" />
+          <End Type="GR_EV_UAT_MOVEModel.Dictionary" Role="Dictionary1" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Dictionary">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Dictionary1">
+              <PropertyRef Name="ParentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="BusinessModel">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IsPrepaid" Type="Boolean" Nullable="false" />
+          <Property Name="DisplayNameId" Type="Int32" Nullable="false" />
+          <Property Name="FinanceFormulaType" Type="Byte" Nullable="false" />
+          <NavigationProperty Name="Dictionary" Relationship="GR_EV_UAT_MOVEModel.FK_BusinessModel_Dictionary_DisplayNameId" FromRole="BusinessModel" ToRole="Dictionary" />
+          <NavigationProperty Name="ClientQuotations" Relationship="GR_EV_UAT_MOVEModel.FK_ClientQuotation_BusinessModule_BusinessModuleId" FromRole="BusinessModel" ToRole="ClientQuotation" />
+        </EntityType>
+        <Association Name="FK_BusinessModel_Dictionary_DisplayNameId">
+          <End Type="GR_EV_UAT_MOVEModel.Dictionary" Role="Dictionary" Multiplicity="1" />
+          <End Type="GR_EV_UAT_MOVEModel.BusinessModel" Role="BusinessModel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Dictionary">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="BusinessModel">
+              <PropertyRef Name="DisplayNameId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ClientQuotation_BusinessModule_BusinessModuleId">
+          <End Type="GR_EV_UAT_MOVEModel.BusinessModel" Role="BusinessModel" Multiplicity="1" />
+          <End Type="GR_EV_UAT_MOVEModel.ClientQuotation" Role="ClientQuotation" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="BusinessModel">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="ClientQuotation">
+              <PropertyRef Name="BusinessModelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="GR_EV_UAT_MOVEModelStoreContainer" CdmEntityContainer="GR_EV_UAT_MOVEEntities">
+          <EntitySetMapping Name="BatchLogs">
+            <EntityTypeMapping TypeName="GR_EV_UAT_MOVEModel.BatchLog">
+              <MappingFragment StoreEntitySet="BatchLog">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="ProgramId" ColumnName="ProgramId" />
+                <ScalarProperty Name="BatchName" ColumnName="BatchName" />
+                <ScalarProperty Name="ExecuteStartTime" ColumnName="ExecuteStartTime" />
+                <ScalarProperty Name="ExecuteEndTime" ColumnName="ExecuteEndTime" />
+                <ScalarProperty Name="DataStartTime" ColumnName="DataStartTime" />
+                <ScalarProperty Name="DataEndTime" ColumnName="DataEndTime" />
+                <ScalarProperty Name="DataCount" ColumnName="DataCount" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="IsVerifiedSuccess" ColumnName="IsVerifiedSuccess" />
+                <ScalarProperty Name="DataEndTimeL" ColumnName="DataEndTimeL" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="spMoveCheckingData" FunctionName="GR_EV_UAT_MOVEModel.Store.spMoveCheckingData">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="GR_EV_UAT_MOVEModel.spMoveCheckingData_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="BatchName" ColumnName="BatchName" />
+                <ScalarProperty Name="ExecuteStartTime" ColumnName="ExecuteStartTime" />
+                <ScalarProperty Name="ExecutePeriod" ColumnName="ExecutePeriod" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Diff" ColumnName="Diff" />
+                <ScalarProperty Name="IsGood" ColumnName="IsGood" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <EntitySetMapping Name="ClientQuotations">
+            <EntityTypeMapping TypeName="GR_EV_UAT_MOVEModel.ClientQuotation">
+              <MappingFragment StoreEntitySet="ClientQuotation">
+                <ScalarProperty Name="EmailFooterMId" ColumnName="EmailFooterMId" />
+                <ScalarProperty Name="EmailHeaderMId" ColumnName="EmailHeaderMId" />
+                <ScalarProperty Name="CreatedBySystem" ColumnName="CreatedBySystem" />
+                <ScalarProperty Name="FinanceExpireDays" ColumnName="FinanceExpireDays" />
+                <ScalarProperty Name="SubBusinessModelId" ColumnName="SubBusinessModelId" />
+                <ScalarProperty Name="ModifiedOn" ColumnName="ModifiedOn" />
+                <ScalarProperty Name="FinanceEmail" ColumnName="FinanceEmail" />
+                <ScalarProperty Name="AutoCreateBilling" ColumnName="AutoCreateBilling" />
+                <ScalarProperty Name="BBXAdvanceBilling" ColumnName="BBXAdvanceBilling" />
+                <ScalarProperty Name="PaymentTerm" ColumnName="PaymentTerm" />
+                <ScalarProperty Name="BillingDate" ColumnName="BillingDate" />
+                <ScalarProperty Name="BillingFrequency" ColumnName="BillingFrequency" />
+                <ScalarProperty Name="SalesEmail" ColumnName="SalesEmail" />
+                <ScalarProperty Name="IsIgnoreIssueNumberLimit" ColumnName="IsIgnoreIssueNumberLimit" />
+                <ScalarProperty Name="ServiceFeeType" ColumnName="ServiceFeeType" />
+                <ScalarProperty Name="AdvanceBilling" ColumnName="AdvanceBilling" />
+                <ScalarProperty Name="CampaignType2Id" ColumnName="CampaignType2Id" />
+                <ScalarProperty Name="CampaignType1Id" ColumnName="CampaignType1Id" />
+                <ScalarProperty Name="EndClientId" ColumnName="EndClientId" />
+                <ScalarProperty Name="BusinessTypeId" ColumnName="BusinessTypeId" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="ContactPhone" ColumnName="ContactPhone" />
+                <ScalarProperty Name="ContactEmail" ColumnName="ContactEmail" />
+                <ScalarProperty Name="ContactPosition" ColumnName="ContactPosition" />
+                <ScalarProperty Name="ContactName" ColumnName="ContactName" />
+                <ScalarProperty Name="Sales" ColumnName="Sales" />
+                <ScalarProperty Name="BusinessModelId" ColumnName="BusinessModelId" />
+                <ScalarProperty Name="QuotationType" ColumnName="QuotationType" />
+                <ScalarProperty Name="ProjectName" ColumnName="ProjectName" />
+                <ScalarProperty Name="ProjectCode" ColumnName="ProjectCode" />
+                <ScalarProperty Name="ValidTo" ColumnName="ValidTo" />
+                <ScalarProperty Name="ValidFrom" ColumnName="ValidFrom" />
+                <ScalarProperty Name="QuotationNumber" ColumnName="QuotationNumber" />
+                <ScalarProperty Name="ClientId" ColumnName="ClientId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Dictionaries">
+            <EntityTypeMapping TypeName="GR_EV_UAT_MOVEModel.Dictionary">
+              <MappingFragment StoreEntitySet="Dictionary">
+                <ScalarProperty Name="ParentId" ColumnName="ParentId" />
+                <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Category" ColumnName="Category" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="BusinessModels">
+            <EntityTypeMapping TypeName="GR_EV_UAT_MOVEModel.BusinessModel">
+              <MappingFragment StoreEntitySet="BusinessModel">
+                <ScalarProperty Name="FinanceFormulaType" ColumnName="FinanceFormulaType" />
+                <ScalarProperty Name="DisplayNameId" ColumnName="DisplayNameId" />
+                <ScalarProperty Name="IsPrepaid" ColumnName="IsPrepaid" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

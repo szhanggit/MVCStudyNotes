@@ -1,0 +1,6 @@
+﻿Generated model file: MoveModel.edmx.
+Loading metadata from the database took 00:00:01.0927083.
+Generating the model took 00:00:02.5254976.
+Generated model file: MoveModel.edmx.
+Loading metadata from the database took 00:00:00.9494996.
+Generating the model took 00:00:02.0216236.

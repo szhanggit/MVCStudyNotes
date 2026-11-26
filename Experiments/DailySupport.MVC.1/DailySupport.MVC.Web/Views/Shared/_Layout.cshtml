@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - My ASP.NET Application</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body>
+    <div class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container">
+            <div class="navbar-header">
+
+            </div>
+            <div class="navbar-collapse collapse">
+                <br />
+                @Html.Action("TopMenu", "Menu", new { selectedBUId = Model.SelectedBusinessUnitId, selectedMenuId = Model.SelectedMenuId })
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="columnleft">
+            @Html.Action("LeftVerticalMenu", "Menu", new { selectedBUId = Model.SelectedBusinessUnitId, selectedMenuId = Model.SelectedMenuId })
+        </div>
+
+        <div class="columnright">
+            @RenderBody()
+        </div>
+
+    </div>
+    <div class="row">
+        <hr />
+        <div class="columnleft">
+            &nbsp;
+        </div>
+
+        <footer class="columnright">
+            <p>&copy; @DateTime.Now.Year - eVoucher Support Application</p>
+        </footer>        
+    </div>
+
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+    <script src="~/Scripts/tx.monitor.js" type="text/javascript"></script>
+</body>
+</html>

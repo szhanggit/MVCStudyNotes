@@ -1,0 +1,247 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{214C30B1-6CEB-42A4-A95F-89D702432664}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DailySupport.MVC.Core</RootNamespace>
+    <AssemblyName>DailySupport.MVC.Core</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Autofac, Version=3.5.0.0, Culture=neutral, PublicKeyToken=17863af14b0044da, processorArchitecture=MSIL">
+      <HintPath>..\packages\Autofac.3.5.0\lib\net40\Autofac.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.4.4\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DailySupport.MVC.Core.Abstract\IAdoraBatchLogRepository.cs" />
+    <Compile Include="DailySupport.MVC.Core.Abstract\IAdoraDbContext.cs" />
+    <Compile Include="DailySupport.MVC.Core.Abstract\IAdoraRepository.cs" />
+    <Compile Include="DailySupport.MVC.Core.Abstract\IBusinessModelReposiotry.cs" />
+    <Compile Include="DailySupport.MVC.Core.Abstract\IClientQuotationRepository.cs" />
+    <Compile Include="DailySupport.MVC.Core.Abstract\IDbContext.cs" />
+    <Compile Include="DailySupport.MVC.Core.Abstract\IDictionaryRepository.cs" />
+    <Compile Include="DailySupport.MVC.Core.Abstract\IDiveEmailMessageRepository.cs" />
+    <Compile Include="DailySupport.MVC.Core.Abstract\IDiveDbContext.cs" />
+    <Compile Include="DailySupport.MVC.Core.Abstract\IDiveRepository.cs" />
+    <Compile Include="DailySupport.MVC.Core.Abstract\IDiveSLMSMessageRepository.cs" />
+    <Compile Include="DailySupport.MVC.Core.Abstract\IMoveBatchLogRepository.cs" />
+    <Compile Include="DailySupport.MVC.Core.Abstract\IMoveDbContext.cs" />
+    <Compile Include="DailySupport.MVC.Core.Abstract\IMoveRepository.cs" />
+    <Compile Include="DailySupport.MVC.Core.Abstract\IRepository.cs" />
+    <Compile Include="DailySupport.MVC.Core.Abstract\IUnitOfWork.cs" />
+    <Compile Include="DailySupport.MVC.Core.Concrete\AdoraBatchLogRepository.cs" />
+    <Compile Include="DailySupport.MVC.Core.Concrete\AdoraDBRepository.cs" />
+    <Compile Include="DailySupport.MVC.Core.Concrete\BusinessModelReposiotry.cs" />
+    <Compile Include="DailySupport.MVC.Core.Concrete\ClientQuotationRepository.cs" />
+    <Compile Include="DailySupport.MVC.Core.Concrete\DictionaryRepository.cs" />
+    <Compile Include="DailySupport.MVC.Core.Concrete\DiveDBRepository.cs" />
+    <Compile Include="DailySupport.MVC.Core.Concrete\DiveEmailMessageRepository.cs" />
+    <Compile Include="DailySupport.MVC.Core.Concrete\DiveSLMSMessageRepository.cs" />
+    <Compile Include="DailySupport.MVC.Core.Concrete\MoveBatchLogRepository.cs" />
+    <Compile Include="DailySupport.MVC.Core.Concrete\MoveDBRepository.cs" />
+    <Compile Include="DailySupport.MVC.Core.Concrete\SqlRepository.cs" />
+    <Compile Include="DailySupport.MVC.Core.Concrete\UnitOfWork.cs" />
+    <Compile Include="DailySupport.MVC.Core.Entity\AdoraModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AdoraModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DailySupport.MVC.Core.Entity\AdoraModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AdoraModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DailySupport.MVC.Core.Entity\AdoraModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AdoraModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="DailySupport.MVC.Core.Entity\AdoraPartial.cs" />
+    <Compile Include="DailySupport.MVC.Core.Entity\BaseModel.cs" />
+    <Compile Include="DailySupport.MVC.Core.Entity\Batch.cs">
+      <DependentUpon>AdoraModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DailySupport.MVC.Core.Entity\BatchLog.cs">
+      <DependentUpon>MoveModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DailySupport.MVC.Core.Entity\BusinessModel.cs">
+      <DependentUpon>MoveModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DailySupport.MVC.Core.Entity\ClientQuotation.cs">
+      <DependentUpon>MoveModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DailySupport.MVC.Core.Entity\Dictionary.cs">
+      <DependentUpon>MoveModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DailySupport.MVC.Core.Entity\DiveModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DiveModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DailySupport.MVC.Core.Entity\DiveModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DiveModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DailySupport.MVC.Core.Entity\DiveModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DiveModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="DailySupport.MVC.Core.Entity\DivePartial.cs" />
+    <Compile Include="DailySupport.MVC.Core.Entity\EmailMessage.cs">
+      <DependentUpon>DiveModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DailySupport.MVC.Core.Entity\MoveModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MoveModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DailySupport.MVC.Core.Entity\MoveModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MoveModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DailySupport.MVC.Core.Entity\MoveModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MoveModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="DailySupport.MVC.Core.Entity\MovePartial.cs" />
+    <Compile Include="DailySupport.MVC.Core.Entity\SLMSMessage.cs">
+      <DependentUpon>DiveModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DailySupport.MVC.Core.Entity\spAdoraCheckingData_Result.cs">
+      <DependentUpon>AdoraModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DailySupport.MVC.Core.Entity\spFetchDiveEmailData_Result.cs">
+      <DependentUpon>DiveModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DailySupport.MVC.Core.Entity\spFetchDiveSLMSData_Result.cs">
+      <DependentUpon>DiveModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DailySupport.MVC.Core.Entity\spMoveCheckingData_Result.cs">
+      <DependentUpon>MoveModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DailySupport.MVC.Data\DailySupport.MVC.Utility.csproj">
+      <Project>{01d8839d-1124-4540-87e7-59372a7dc3f4}</Project>
+      <Name>DailySupport.MVC.Utility</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <EntityDeploy Include="DailySupport.MVC.Core.Entity\MoveModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>MoveModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <EntityDeploy Include="DailySupport.MVC.Core.Entity\AdoraModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>AdoraModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="DailySupport.MVC.Core.Entity\AdoraModel.edmx.diagram">
+      <DependentUpon>AdoraModel.edmx</DependentUpon>
+    </None>
+    <EntityDeploy Include="DailySupport.MVC.Core.Entity\DiveModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>DiveModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="DailySupport.MVC.Core.Entity\DiveModel.edmx.diagram">
+      <DependentUpon>DiveModel.edmx</DependentUpon>
+    </None>
+    <None Include="DailySupport.MVC.Core.Entity\MoveModel.edmx.diagram">
+      <DependentUpon>MoveModel.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="DailySupport.MVC.Core.Entity\AdoraModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>AdoraModel.edmx</DependentUpon>
+      <LastGenOutput>AdoraModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="DailySupport.MVC.Core.Entity\AdoraModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>AdoraModel.edmx</DependentUpon>
+      <LastGenOutput>AdoraModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="DailySupport.MVC.Core.Entity\DiveModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>DiveModel.edmx</DependentUpon>
+      <LastGenOutput>DiveModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="DailySupport.MVC.Core.Entity\DiveModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>DiveModel.edmx</DependentUpon>
+      <LastGenOutput>DiveModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="DailySupport.MVC.Core.Entity\MoveModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>MoveModel.edmx</DependentUpon>
+      <LastGenOutput>MoveModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="DailySupport.MVC.Core.Entity\MoveModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>MoveModel.edmx</DependentUpon>
+      <LastGenOutput>MoveModel.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.4.4\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" />
+</Project>

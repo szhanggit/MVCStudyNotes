@@ -1,0 +1,23 @@
+﻿@model DailySupport.MVC.Web.Models.Models.Abstract.IVerticalMenuView
+
+@{
+    Layout = "";
+}
+
+<ul id="menu">
+    @foreach (var item in @Model.LeftMenuList)
+    {
+        if (item.MenuItemId == Model.SelectedMenuId)
+        {
+            <li>
+                @Html.ActionLink(@item.LinkText, @item.ActionName, @item.ControllerName, new { @selectedBUId = Model.SelectedBUId, selectedMenuId = item.MenuItemId }, new { @class = "SelectedMenu" })
+            </li>
+        }
+        else
+        {
+            <li>
+                @Html.ActionLink(@item.LinkText, @item.ActionName, @item.ControllerName, new { @selectedBUId = Model.SelectedBUId, selectedMenuId = item.MenuItemId }, null)
+            </li>
+        }
+    }
+</ul>

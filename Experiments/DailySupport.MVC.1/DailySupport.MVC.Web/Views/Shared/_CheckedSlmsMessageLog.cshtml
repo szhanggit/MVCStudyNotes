@@ -1,0 +1,65 @@
+﻿@model IEnumerable<DailySupport.MVC.Web.Models.Models.Concrete.DiveSlmsMessageView>
+
+@{
+    Layout = "";
+}
+
+<p>
+    <b>Dive Slms Message</b>
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.First().TaskId)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.First().MessageStatus)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.First().MessageLocalId)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.First().CreatedOn)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.First().SentOn)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.First().Comment)
+        </th>
+    </tr>
+    @if (Model == null || Model.Count() == 0)
+    {
+        <tr>
+            <td colspan="6">
+                Everything is fine here:)
+            </td>
+        </tr>
+    }
+    else
+    {
+        foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TaskId)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MessageStatus)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MessageLocalId)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.CreatedOn)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SentOn)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Comment)
+                </td>
+            </tr>
+        }
+    }
+</table>

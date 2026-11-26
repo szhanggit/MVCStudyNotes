@@ -1,0 +1,11 @@
+﻿@model SelectList
+
+@{
+    Layout = "";
+}
+
+@*https://www.tutorialsteacher.com/mvc/htmlhelper-dropdownlist-dropdownlistfor*@
+<b>Move Jobs:</b>
+@Html.DropDownListFor(model => model.SelectedValue, Model as SelectList, new { @Id = "mjob", @class = "form-control", @onchange = "ChangeMoveJobSelection()" })
+
+<div id="moveJobLog"></div>
