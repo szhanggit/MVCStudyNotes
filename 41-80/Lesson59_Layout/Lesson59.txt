@@ -1,0 +1,9 @@
+https://csharp-video-tutorials.blogspot.com/2013/07/part-59-layout-view-in-mvc.html
+
+private EmployeeEntities db = new EmployeeEntities();
+
+The way to use layout:
+@{
+    ViewBag.Title = "Employee List Page";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
