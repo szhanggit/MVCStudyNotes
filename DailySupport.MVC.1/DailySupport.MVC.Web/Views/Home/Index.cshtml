@@ -1,0 +1,28 @@
+﻿@model DailySupport.MVC.Web.Models.Models.Abstract.ILogMonitorView
+@Html.HiddenFor(m => m.SelectedBusinessUnitId, new { id = "suid" })
+@Html.HiddenFor(m => m.SelectedMenuId, new { id = "smid" })
+@{
+    ViewBag.Title = "Index";
+}
+
+@*<br />
+    <br />
+    @Html.Action("TopMenu", new { selectedId = Model.SelectedBusinessUnitId })*@
+<br />
+<br />
+@Html.Action("BatchJobSearchingList", new { moveJobList = Model.MoveJobList })
+<br />
+<br />
+@Html.Partial("_CheckedMoveBatchLog", Model.moveBatchLogList)
+<br />
+<br />
+@Html.Action("AdoraJobSearchingList", new { adoraJobList = Model.AdoraJobList })
+<br />
+<br />
+@Html.Partial("_CheckedAdoraBatchLog", Model.adoraBatchLogList)
+<br />
+<br />
+@Html.Partial("_CheckedEmailMessageLog", Model.diveEmailMessageList)
+<br />
+<br />
+@Html.Partial("_CheckedSlmsMessageLog", Model.diveSlmsMessageList)

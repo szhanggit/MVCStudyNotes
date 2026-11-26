@@ -1,0 +1,19 @@
+﻿@model DailySupport.MVC.Web.Models.Models.Abstract.ICQProjectCodeView
+@Html.HiddenFor(m => m.SelectedBusinessUnitId, new { id = "suid" })
+@Html.HiddenFor(m => m.SelectedMenuId, new { id = "smid" })
+
+
+@Html.Action("SearchClientQuotation", new { cqProjectCodeView = Model })
+
+
+@if (Model.CQList != null && Model.UpdateStatus == 0)
+{
+    @Html.Action("ListClientQuotation", new { cqProjectCodeView = Model })
+}
+else if (Model.UpdateStatus == 1 || Model.UpdateStatus == 2)
+{
+    @Html.Action("ListClientQuotation", new { cqProjectCodeView = Model })
+}
+
+
+

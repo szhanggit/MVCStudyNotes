@@ -1,0 +1,126 @@
+﻿@model DailySupport.MVC.Web.Models.Models.Concrete.CQProjectCodeView
+@{
+    Layout = "";
+}
+
+
+@if (Model.UpdateStatus == 1)
+{
+    <h3>Updating is successful.</h3>
+}
+else if (Model.UpdateStatus == 2)
+{
+    <h3>There is some problem.</h3>
+}
+else
+{
+    using (Html.BeginForm("UpdateClientQuotation", "CQProjectCode", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        int rowIndex = 0;
+
+        <table class="table">
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.CQList.First().ClientId)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.CQList.First().QuotationNumber)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.CQList.First().ValidFrom)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.CQList.First().ValidTo)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.CQList.First().ProjectCode)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.CQList.First().ProjectName)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.CQList.First().QuotationType)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.CQList.First().BusinessModelId)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.CQList.First().Status)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.CQList.First().BusinessTypeId)
+                </th>
+            </tr>
+
+
+
+
+            @foreach (var item in Model.CQList)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ClientId)
+                        @Html.Hidden("[" + rowIndex + "].ClientId", item.ClientId)
+                        @Html.Hidden("[" + rowIndex + "].SelectedBusinessUnitId", Model.SelectedBusinessUnitId)
+                        @Html.Hidden("[" + rowIndex + "].SelectedMenuId", Model.SelectedMenuId)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.QuotationNumber, null, "[" + rowIndex + "].QuotationNumber")
+                        @Html.Hidden("[" + rowIndex + "].QuotationNumber", item.QuotationNumber)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ValidFrom, null, "[" + rowIndex + "].ValidFrom")
+                        @Html.Hidden("[" + rowIndex + "].ValidFrom", item.ValidFrom)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ValidTo, null, "[" + rowIndex + "].ValidTo")
+                        @Html.Hidden("[" + rowIndex + "].ValidTo", item.ValidTo)
+                    </td>
+                    <td>
+                        @Html.EditorFor(modelItem => item.ProjectCode, null, "[" + rowIndex + "].ProjectCode")
+                    </td>
+                    <td>
+                        @Html.EditorFor(modelItem => item.ProjectName, null, "[" + rowIndex + "].ProjectName")
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.QuotationType, null, "[" + rowIndex + "].QuotationType")
+                        @Html.Hidden("[" + rowIndex + "].QuotationType", item.QuotationType)
+                    </td>
+                    <td>
+                        @Html.DropDownListFor(model => item.BusinessModelId, new SelectList(Model.BusinessModelList.Items,
+                            "Value", // property to be set as Value of dropdown item
+                            "Text",  // property to be used as text of dropdown item
+                            item.BusinessModelId), " -- Please Select ---- ", new { Name = "[" + rowIndex + "].BusinessModelId" })
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Status, null, "[" + rowIndex + "].Status")
+                        @Html.Hidden("[" + rowIndex + "].Status", item.Status)
+                    </td>
+                    <td>
+                        @Html.DropDownListFor(model => item.BusinessTypeId, new SelectList(Model.BusinessTypeList.Items,
+                            "Value", // property to be set as Value of dropdown item
+                            "Text",  // property to be used as text of dropdown item
+                            item.BusinessTypeId), " -- Please Select ---- ", new { Name = "[" + rowIndex + "].BusinessTypeId" })
+                    </td>
+                </tr>
+                rowIndex++;
+            }
+
+        </table>
+
+
+        <input type="submit" value="Update" class="btn btn-default" />
+
+    }
+}
+
+
+
+
+
+
+
+
+
+

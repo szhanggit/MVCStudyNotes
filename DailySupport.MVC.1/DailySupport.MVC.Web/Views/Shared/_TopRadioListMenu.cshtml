@@ -1,0 +1,12 @@
+﻿@model DailySupport.MVC.Web.Models.Models.Abstract.ITopMenuDataView
+
+@{
+    Layout = "";
+}
+
+@foreach (var businessUnit in Model.BusinessUnitList)
+{
+    @Html.RadioButtonFor(m => m.SelectedBusinessUnitId, businessUnit.BusinessUnitId, new { Id = "bu" }) @businessUnit.BusinessUnitName @:&nbsp; &nbsp;
+}
+
+
