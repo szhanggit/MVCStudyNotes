@@ -1,0 +1,31 @@
+https://csharp-video-tutorials.blogspot.com/2013/07/part-57-razor-views-in-mvc.html
+
+Use <text> element or @: to switch between c# code and literal text
+@for (int i = 1; i <= 10; i++)
+{
+    <b>@i</b> 
+    if (i % 2 == 0)
+    {
+        <text> - Even </text>
+    }
+    else
+    {
+        <text> - Odd </text>
+    }
+    <br />
+}
+
+The above program can be re-written using @: as shown below.
+@for (int i = 1; i <= 10; i++)
+{
+    <b>@i</b> 
+    if (i % 2 == 0)
+    {
+        @: - Even
+    }
+    else
+    {
+        @: - Odd
+    }
+    <br />
+}
