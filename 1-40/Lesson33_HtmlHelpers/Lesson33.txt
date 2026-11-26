@@ -1,0 +1,17 @@
+https://csharp-video-tutorials.blogspot.com/2013/06/part-33-html-helpers-in-mvc.html
+
+What is an HTML helper?
+An HTML helper is a method that is used to render html content in a view. HTML helpers are implemented as extension methods.
+
+
+There are several overloaded versions. To set a value, along with the name, use the following overloaded version.
+@Html.TextBox("firstname", "John")
+
+The above html helper, generates the following HTML
+<input id="firstname" name="firstname" type="text" value="John" />
+
+
+@Html.TextBox("firstname", "John", new { style = "background-color:Red; color:White; font-weight:bold", title="Please enter your first name" })
+Some of the html attributes, are reserved keywords. Examples include class, readonly etc. To use these attributes, use "@" symbol as shown below.
+@Html.TextBox("firstname", "John", new { @class = "redtextbox", @readonly="true" })
+
