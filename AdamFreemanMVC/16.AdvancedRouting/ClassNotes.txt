@@ -1,0 +1,59 @@
+@Html.ActionLink("This is an outgoing URL", "CustomVariable", "Home")
+
+
+        [Route("~/Test")]
+        public ActionResult Index()
+        {
+            return View();
+        }//http://localhost:57068/Test with ~/
+        ////http://localhost:57068/Users/Test without ~/
+
+
+            string myActionUrl = Url.Action("Index", new { id = "MyID" });
+            string myRouteUrl = Url.RouteUrl(new
+            {
+                controller = "Home",
+                action = "Index"
+            });
+
+
+        public ActionResult MyRedirectMethod()
+        {
+            return RedirectToAction("Index", "Home", new { });
+        }
+
+
+It is the way to prevent from routing to a resource by physical path.
+Set routes.RouteExistingFiles = true;
+In addition, go to applicationhost.config and set 
+<add name="UrlRoutingModule-4.0" type="System.Web.Routing.UrlRoutingModule" preCondition="" />
+The value of preCondition to be empty.
+
+            routes.MapRoute("DiskFile", "Content/StaticContent.html",
+            new
+            {
+                controller = "Customer",
+                action = "List",
+            });
+
+
+Description 				Example
+Application-relative URL			Url.Content("∼/Content/Site.css")
+					Output:	/Content/Site.css
+
+Link to named
+action/controller				Html.ActionLink("My Link", "Index", "Home")
+					Output:	<a href="/">My Link</a>
+
+URL for action				Url.Action("GetPeople", "People")
+					Output:	/People/GetPeople
+
+URL using route data			Url.RouteUrl(new {controller = "People", action="GetPeople"})
+					Output:	/People/GetPeople
+
+
+Link using route data			Html.RouteLink("My Link", new {controller = "People", action="GetPeople"})
+					Output:	<a href="/People/GetPeople">My Link</a>
+
+Link to named route				Html.RouteLink("My Link", "FormRoute", new {controller = "People", action="GetPeople"})
+					Output:	<a href="/app/forms/People/GetPeople">My Link</a>

@@ -1,0 +1,37 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>ActionName</title>
+</head>
+<body>
+    <div>The controller is: @ViewBag.Controller</div>
+    <div>The action is: @ViewBag.Action</div>
+    <div>
+        @Html.ActionLink("This is an outgoing URL", "CustomVariable", "Home", new { id = "Hello" }, new { id = "myAnchorId", @class = "myCSSClass" })
+    </div>
+    <div>
+        @Html.ActionLink("This is another controller", "Index", "Admin")
+    </div>
+    <div>
+        @Html.ActionLink("This is another controller", "Index", "Customer")
+    </div>
+    <div>
+        @Html.ActionLink("This is a different outgoing URL", "Index", "Home",
+        "https", "myserver.mydomain.com", " myFragmentName",
+        new { id = "MyId" },
+        new { id = "myAnchorID", @class = "myCSSClass" })
+    </div>
+    <div>
+        This is a URL:
+        @Url.Action("Index", "Home", new { id = "MyId" })
+    </div>
+    <div>
+        This is for my test:
+        @Html.RouteLink("Click me", "MyOtherRoute", "Index", "Customer")
+    </div>
+</body>
+</html>
