@@ -1,0 +1,79 @@
+﻿@model MvcApplication5.Models.EmployeeModelClass
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+</head>
+    <body>
+        @using (Html.BeginForm())
+        {            
+            <div>                
+                Emp Name @Html.TextBox("Name",Model.Name)  <br/><br/>                
+                Address @Html.TextBox("Address",Model.Address)  <br/><br/>
+                Contact @Html.TextBox("Contact",Model.Contact)  <br/><br/>                 
+                <table>
+                    <tr>
+                        <th>Dept Code</th>
+                        <th>Dept Name</th>
+                    </tr>
+                    @{
+                        for (int i = 0; i < 4; i++)
+                        {
+                            <tr>
+                                <td> @Html.TextBox("["+ i +"].DepartmentCode") </td>
+                                <td> @Html.TextBox("["+ i +"].DepartmentName")</td>                                
+                            </tr>
+                        }
+                    }
+                </table>
+                                               
+                <input type="submit" value="Submit"/> <br/><br/>
+                
+                @{
+                    if (Model.Name != null)
+                    {
+                        <div>
+                    
+                            Employee Name : @Model.Name <br/>
+                            Address : @Model.Address <br/>
+                            Contact : @Model.Contact <br/>
+                            
+                            @{
+                                if (Model.DeptList != null)
+                                {
+                                  <table>
+                                        <tr>
+                                            <th>Dept code</th>
+                                            <th>Dept Name</th>
+                                        </tr>
+                                    
+                                    @{
+                                        foreach (var dept in Model.DeptList)
+                                        {
+                                            <tr>
+                                                <td>@dept.DepartmentCode</td>
+                                                <td>@dept.DepartmentName</td>
+                                            </tr>
+                                        }
+                                    }
+                                </table>
+                            }
+                            }
+
+                        </div>
+                    }
+                }
+                
+
+            </div>
+        }
+        
+    </body>
+</html>
