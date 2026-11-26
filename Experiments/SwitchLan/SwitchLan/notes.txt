@@ -1,0 +1,12 @@
+﻿https://www.c-sharpcorner.com/article/how-to-create-multiple-languages-in-asp-net-mvc-4-5-framework/
+
+All cultures:
+http://www.codedigest.com/CodeDigest/207-Get-All-Language-Country-Code-List-for-all-Culture-in-C---ASP-Net.aspx
+
+① 日夜百服宁：每片含乙酰氨基酚500mg，盐酸伪麻黄碱30mg
+
+② 感康：每片含乙酰氨基酚250mg，咖啡因15mg
+
+③ 康必得：每片含乙酰氨基酚100mg
+
+④ 白加黑：每片含乙酰氨基酚325mg，盐酸伪麻黄碱30mg
