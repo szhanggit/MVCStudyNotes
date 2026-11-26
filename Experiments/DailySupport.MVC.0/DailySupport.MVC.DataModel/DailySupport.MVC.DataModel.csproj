@@ -1,0 +1,188 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{B025EFB8-8000-4EEB-82E6-E8D8765120E8}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>DailySupport.MVC.DataModel</RootNamespace>
+    <AssemblyName>DailySupport.MVC.DataModel</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AdoraData.cs" />
+    <Compile Include="AdoraModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AdoraModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AdoraModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AdoraModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="AdoraModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AdoraModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Batch.cs">
+      <DependentUpon>AdoraModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BatchLog.cs">
+      <DependentUpon>MoveModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DiveData.cs" />
+    <Compile Include="DiveModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DiveModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DiveModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DiveModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="DiveModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DiveModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="EmailMessage.cs">
+      <DependentUpon>DiveModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MoveData.cs" />
+    <Compile Include="MoveModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MoveModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MoveModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MoveModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MoveModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>MoveModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SLMSMessage.cs">
+      <DependentUpon>DiveModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="spAdoraCheckingData_Result.cs">
+      <DependentUpon>AdoraModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="spFetchDiveEmailData_Result.cs">
+      <DependentUpon>DiveModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="spFetchDiveSLMSData_Result.cs">
+      <DependentUpon>DiveModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="spMoveCheckingData_Result.cs">
+      <DependentUpon>MoveModel.tt</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EntityDeploy Include="AdoraModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>AdoraModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="AdoraModel.edmx.diagram">
+      <DependentUpon>AdoraModel.edmx</DependentUpon>
+    </None>
+    <None Include="App.config" />
+    <EntityDeploy Include="MoveModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>MoveModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <EntityDeploy Include="DiveModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>DiveModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="DiveModel.edmx.diagram">
+      <DependentUpon>DiveModel.edmx</DependentUpon>
+    </None>
+    <None Include="MoveModel.edmx.diagram">
+      <DependentUpon>MoveModel.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="AdoraModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>AdoraModel.edmx</DependentUpon>
+      <LastGenOutput>AdoraModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="AdoraModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>AdoraModel.edmx</DependentUpon>
+      <LastGenOutput>AdoraModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="DiveModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>DiveModel.edmx</DependentUpon>
+      <LastGenOutput>DiveModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="DiveModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>DiveModel.edmx</DependentUpon>
+      <LastGenOutput>DiveModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="MoveModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>MoveModel.edmx</DependentUpon>
+      <LastGenOutput>MoveModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="MoveModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>MoveModel.edmx</DependentUpon>
+      <LastGenOutput>MoveModel.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
