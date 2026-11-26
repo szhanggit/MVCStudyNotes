@@ -1,0 +1,28 @@
+https://csharp-video-tutorials.blogspot.com/2013/07/part-60-viewstart-in-aspnet-mvc.html
+
+What is _ViewStart.cshtml file?
+ASP.NET MVC 3, has introduced _ViewStart.cshtml. Specify the Layout property in this file and place it in the Views folder. 
+All the views will then use the layout file that is specified in _ViewStart.cshtml. 
+This eliminates the need to specify Layout property on each and every view, and making them more cleaner and maintainable.
+
+When I use _ViewStart.cshtml file, can I still set Layout property on individual views?
+Yes, if you want to use a layout file that is different from what is specified in _ViewStart.cshtml
+
+Where else can I specify a layout file?
+Layout file can also be specified in a controller action method or in an action filter.
+
+In Controller Action Method:
+Specify which layout to use  when returning a view inside a controller action
+
+If you want a set of views in a specific folder, to use a different layout file, then you can include another _ViewStart.cshtml file in that specific folder. 
+
+Where else can I specify a layout file?
+Layout file can also be specified in a controller action method or in an action filter.
+
+In Controller Action Method:
+Specify which layout to use  when returning a view inside a controller action
+public ActionResult Create()
+{
+    return View("Create", "_Layout");
+}
+
