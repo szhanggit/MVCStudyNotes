@@ -1,0 +1,18 @@
+https://csharp-video-tutorials.blogspot.com/2013/04/part-6-viewdata-and-viewbag-in-mvc.html
+
+ViewData (dictionary)
+Both ViewData and ViewBag are used to pass data from a controller to a view. ViewData is a dictionary of objects that are stored and retrieved using strings as keys. The syntax of ViewData is very similar to that of ViewState, SessionState and ApplicationState.
+// Storing data in ViewData
+ViewData["YourData"] = "SomeData";
+
+// Retrieving data from ViewData
+string strData = ViewData["YourData"].ToString();
+
+
+ViewBag (JS Object)
+ViewBag uses the dynamic feature that was introduced in to C# 4.0. It allows an object to have properties dynamically added to it. Using ViewBag the above code can be rewritten as below.
+// Storing data in ViewBag
+ViewBag.YourData = "SomeData";
+
+// Retrieving data from ViewBag
+string strData = ViewBag.YourData;
