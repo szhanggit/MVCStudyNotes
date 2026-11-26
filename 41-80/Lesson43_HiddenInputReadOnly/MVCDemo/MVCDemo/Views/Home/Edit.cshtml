@@ -1,0 +1,15 @@
+﻿@model MVCDemo.Models.Employee
+@{
+    ViewBag.Title = "Edit";
+}
+
+<div style="font-family:Arial">
+
+    @using (Html.BeginForm())
+    {
+        @Html.EditorForModel()
+        <br />
+        <br />
+        <input type="submit" value="Save" />
+    }
+</div>

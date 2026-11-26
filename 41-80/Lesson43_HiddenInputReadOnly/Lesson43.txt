@@ -1,0 +1,14 @@
+https://csharp-video-tutorials.blogspot.com/2013/06/part-43-hiddeninput-and-readonly.html
+http://localhost/MVCDemo/Home/Edit/1
+
+HiddenInput attribute is useful when you want to render a property using input type=hidden. 
+This attribute is extremely useful, when you don't want the user to see or edit the property, 
+but you need to post the property value to the server when the form is submitted, so the correct record can be updated. 
+HiddenInput is present in System.Web.Mvc namespace. 
+
+ReadOnly attribute is present in System.ComponentModel namespace. 
+As the name suggests, this attribute is used to make a property readonly. 
+Please note that, we will still be able to change the property value on the view, 
+but once we post the form the model binder will respect the readonly attribute and will not move the value to the property.  
+You can also, make property of a class readonly simply, by removing the SET accessor. 
+
