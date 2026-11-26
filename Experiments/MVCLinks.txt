@@ -1,0 +1,33 @@
+DetectingAjaxRequests is very practical.
+
+
+http://localhost:50854/People/Index	(In Start)
+Helper
+Url.Content("∼/Content/Site.css")							∼/Content/Site.css	
+Html.ActionLink("My Link", "Index", "Home")
+Url.Action("GetPeople", "People")							/People/GetPeople
+Url.RouteUrl(new {controller = "People", action="GetPeople"})					/People/GetPeople
+Html.RouteLink("My Link", new {controller = "People", action="GetPeople"})			localhost:50854/People/GetPeople
+Html.RouteLink("My Link", "FormRoute", new {controller = "People", action="GetPeople"})		localhost:50854/app/forms/People/GetPeople
+
+
+
+@Html.Partial("MyStronglyTypedPartial", new [] {"Apple", "Orange", "Pear"})
+@Html.Action("Time")	Child action
+
+@RenderBody()
+@RenderSection("scripts", required: false)	No controller
+@{ Html.RenderAction("Menu", "Home"); }		Does have controller
+
+
+
+@Ajax.ActionLink(role, "GetPeople",
+            new {selectedRole = role},
+            new AjaxOptions {
+                UpdateTargetId = "tableBody",
+                Url = Url.Action("GetPeopleData", new { selectedRole = role }),
+                OnSuccess = "processData",
+            })
+
+return RedirectToAction(menuItem.ActionName, menuItem.ControllerName);
+Windows.location.href = "";
