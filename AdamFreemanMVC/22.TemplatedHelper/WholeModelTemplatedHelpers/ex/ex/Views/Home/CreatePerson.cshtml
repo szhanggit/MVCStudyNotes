@@ -1,0 +1,14 @@
+﻿@model ex.Models.Person
+@{
+    ViewBag.Title = "CreatePerson";
+    Layout = "/Views/Shared/_Layout.cshtml";
+    Html.EnableClientValidation(false);
+}
+
+<h2>CreatePerson: @Html.LabelForModel()</h2>
+@using (Html.BeginRouteForm("FormRoute", new { }, FormMethod.Post,
+new { @class = "personClass", data_formType = "person" }))
+{
+    @Html.EditorForModel()
+    <input type="submit" value="Submit" />
+}
